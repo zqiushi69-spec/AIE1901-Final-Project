@@ -1,0 +1,8 @@
+Option B experiment summary
+============================
+
+english_only_mem3: consensus=0.65, lang_div=1, stance_std=0.345, votes Y/C/N=4/5/1
+multilingual_mem3: consensus=0.70, lang_div=4, stance_std=0.292, votes Y/C/N=4/6/0
+facilitated_mem3: consensus=0.75, lang_div=4, stance_std=0.298, votes Y/C/N=5/5/0
+multilingual_mem0: consensus=0.60, lang_div=4, stance_std=0.341, votes Y/C/N=3/6/1
+multilingual_mem10: consensus=0.80, lang_div=4, stance_std=0.352, votes Y/C/N=6/4/0

@@ -1,0 +1,82 @@
+[
+  {
+    "tag": "english_only_mem3",
+    "variant": "english_only",
+    "memory_size": 3,
+    "metrics": {
+      "mean_final_stance": -0.09678558241848771,
+      "stance_std": 0.34496426770121563,
+      "votes_yes": 4,
+      "votes_conditional": 5,
+      "votes_no": 1,
+      "consensus_score": 0.65,
+      "language_diversity": 1,
+      "cross_country_turns": 26,
+      "total_utterances": 50
+    }
+  },
+  {
+    "tag": "multilingual_mem3",
+    "variant": "multilingual",
+    "memory_size": 3,
+    "metrics": {
+      "mean_final_stance": -0.13129648162916546,
+      "stance_std": 0.2918586555267414,
+      "votes_yes": 4,
+      "votes_conditional": 6,
+      "votes_no": 0,
+      "consensus_score": 0.7,
+      "language_diversity": 4,
+      "cross_country_turns": 26,
+      "total_utterances": 50
+    }
+  },
+  {
+    "tag": "facilitated_mem3",
+    "variant": "facilitated",
+    "memory_size": 3,
+    "metrics": {
+      "mean_final_stance": -0.18525000172516545,
+      "stance_std": 0.2984204217773634,
+      "votes_yes": 5,
+      "votes_conditional": 5,
+      "votes_no": 0,
+      "consensus_score": 0.75,
+      "language_diversity": 4,
+      "cross_country_turns": 30,
+      "total_utterances": 50
+    }
+  },
+  {
+    "tag": "multilingual_mem0",
+    "variant": "multilingual",
+    "memory_size": 0,
+    "metrics": {
+      "mean_final_stance": -0.06696340558600597,
+      "stance_std": 0.34073424065036745,
+      "votes_yes": 3,
+      "votes_conditional": 6,
+      "votes_no": 1,
+      "consensus_score": 0.6,
+      "language_diversity": 4,
+      "cross_country_turns": 26,
+      "total_utterances": 50
+    }
+  },
+  {
+    "tag": "multilingual_mem10",
+    "variant": "multilingual",
+    "memory_size": 10,
+    "metrics": {
+      "mean_final_stance": -0.381999467875779,
+      "stance_std": 0.35247240997375495,
+      "votes_yes": 6,
+      "votes_conditional": 4,
+      "votes_no": 0,
+      "consensus_score": 0.8,
+      "language_diversity": 4,
+      "cross_country_turns": 26,
+      "total_utterances": 50
+    }
+  }
+]

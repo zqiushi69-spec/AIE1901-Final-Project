@@ -1,0 +1,1273 @@
+{
+  "variant": "multilingual",
+  "memory_size": 0,
+  "seed": 7,
+  "backend": "local",
+  "agents": [
+    {
+      "agent_id": "CN_M",
+      "name": "Wei Chen",
+      "gender": "male",
+      "country": "China",
+      "languages": [
+        "Chinese",
+        "English",
+        "Japanese"
+      ],
+      "final_stance": 0.28571729927465583,
+      "final_vote": "conditional"
+    },
+    {
+      "agent_id": "CN_F",
+      "name": "Li Na",
+      "gender": "female",
+      "country": "China",
+      "languages": [
+        "Chinese",
+        "English",
+        "Korean"
+      ],
+      "final_stance": 0.18382410330222387,
+      "final_vote": "conditional"
+    },
+    {
+      "agent_id": "KR_M",
+      "name": "Min-jun Park",
+      "gender": "male",
+      "country": "Korea",
+      "languages": [
+        "Korean",
+        "English",
+        "Chinese"
+      ],
+      "final_stance": -0.19206614988255832,
+      "final_vote": "conditional"
+    },
+    {
+      "agent_id": "KR_F",
+      "name": "Soo-yeon Kim",
+      "gender": "female",
+      "country": "Korea",
+      "languages": [
+        "Korean",
+        "English",
+        "Japanese"
+      ],
+      "final_stance": -0.11154321616972973,
+      "final_vote": "conditional"
+    },
+    {
+      "agent_id": "JP_M",
+      "name": "Hiro Tanaka",
+      "gender": "male",
+      "country": "Japan",
+      "languages": [
+        "Japanese",
+        "English",
+        "Chinese"
+      ],
+      "final_stance": 0.16416223205371633,
+      "final_vote": "conditional"
+    },
+    {
+      "agent_id": "JP_F",
+      "name": "Yuki Sato",
+      "gender": "female",
+      "country": "Japan",
+      "languages": [
+        "Japanese",
+        "English",
+        "Korean"
+      ],
+      "final_stance": 0.03580872061787723,
+      "final_vote": "conditional"
+    },
+    {
+      "agent_id": "UK_M",
+      "name": "James Wilson",
+      "gender": "male",
+      "country": "United Kingdom",
+      "languages": [
+        "English",
+        "French",
+        "Chinese"
+      ],
+      "final_stance": -0.5433947388439176,
+      "final_vote": "yes"
+    },
+    {
+      "agent_id": "UK_F",
+      "name": "Emily Brown",
+      "gender": "female",
+      "country": "United Kingdom",
+      "languages": [
+        "English",
+        "Spanish",
+        "Japanese"
+      ],
+      "final_stance": -0.6769742853841763,
+      "final_vote": "yes"
+    },
+    {
+      "agent_id": "US_M",
+      "name": "Michael Johnson",
+      "gender": "male",
+      "country": "United States",
+      "languages": [
+        "English",
+        "Spanish",
+        "Chinese"
+      ],
+      "final_stance": 0.4404082846777941,
+      "final_vote": "no"
+    },
+    {
+      "agent_id": "US_F",
+      "name": "Sophia Martinez",
+      "gender": "female",
+      "country": "United States",
+      "languages": [
+        "English",
+        "Spanish",
+        "Korean"
+      ],
+      "final_stance": -0.255576305505945,
+      "final_vote": "yes"
+    }
+  ],
+  "transcript": [
+    {
+      "round_id": 1,
+      "title": "Opening: Global standards vs national AI control",
+      "speaker_id": "CN_M",
+      "speaker": "Wei Chen",
+      "country": "China",
+      "gender": "male",
+      "language": "Chinese",
+      "utterance": "大家好。 (Chinese) From China: national governments must retain final authority over high-risk systems.",
+      "stance": 0.33512293020499007,
+      "stance_delta": -0.0149,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "United States",
+        "China"
+      ],
+      "reasoning": "Local policy for Wei Chen: stance +0.35->+0.34 under multilingual; memory social=+0.03.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 1,
+      "title": "Opening: Global standards vs national AI control",
+      "speaker_id": "CN_F",
+      "speaker": "Li Na",
+      "country": "China",
+      "gender": "female",
+      "language": "Chinese",
+      "utterance": "大家好。 (Chinese) From China: national governments must retain final authority over high-risk systems.",
+      "stance": 0.16759059370904944,
+      "stance_delta": 0.0676,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Li Na: stance +0.10->+0.17 under multilingual; memory social=+0.05.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 1,
+      "title": "Opening: Global standards vs national AI control",
+      "speaker_id": "KR_M",
+      "speaker": "Min-jun Park",
+      "country": "Korea",
+      "gender": "male",
+      "language": "Korean",
+      "utterance": "안녕하세요. (Korean) From Korea: binding global standards reduce race-to-the-bottom risks.",
+      "stance": -0.13983115563805473,
+      "stance_delta": 0.0102,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Min-jun Park: stance -0.15->-0.14 under multilingual; memory social=+0.03.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 1,
+      "title": "Opening: Global standards vs national AI control",
+      "speaker_id": "KR_F",
+      "speaker": "Soo-yeon Kim",
+      "country": "Korea",
+      "gender": "female",
+      "language": "Korean",
+      "utterance": "안녕하세요. (Korean) From Korea: binding global standards reduce race-to-the-bottom risks.",
+      "stance": -0.2119799241096433,
+      "stance_delta": 0.038,
+      "support_joint_council": "yes",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for Soo-yeon Kim: stance -0.25->-0.21 under multilingual; memory social=+0.02.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 1,
+      "title": "Opening: Global standards vs national AI control",
+      "speaker_id": "JP_M",
+      "speaker": "Hiro Tanaka",
+      "country": "Japan",
+      "gender": "male",
+      "language": "Japanese",
+      "utterance": "みなさん、こんにちは。 (Japanese) From Japan: national governments must retain final authority over high-risk systems.",
+      "stance": 0.16359134980095352,
+      "stance_delta": -0.0364,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Hiro Tanaka: stance +0.20->+0.16 under multilingual; memory social=+0.01.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 1,
+      "title": "Opening: Global standards vs national AI control",
+      "speaker_id": "JP_F",
+      "speaker": "Yuki Sato",
+      "country": "Japan",
+      "gender": "female",
+      "language": "Japanese",
+      "utterance": "みなさん、こんにちは。 (Japanese) From Japan: national governments must retain final authority over high-risk systems.",
+      "stance": 0.03224864850222334,
+      "stance_delta": 0.0822,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Yuki Sato: stance -0.05->+0.03 under multilingual; memory social=+0.02.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 1,
+      "title": "Opening: Global standards vs national AI control",
+      "speaker_id": "UK_M",
+      "speaker": "James Wilson",
+      "country": "United Kingdom",
+      "gender": "male",
+      "language": "English",
+      "utterance": "Colleagues, Representing United Kingdom, binding global standards reduce race-to-the-bottom risks.",
+      "stance": -0.4481066808181598,
+      "stance_delta": -0.0481,
+      "support_joint_council": "yes",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for James Wilson: stance -0.40->-0.45 under multilingual; memory social=+0.01.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 1,
+      "title": "Opening: Global standards vs national AI control",
+      "speaker_id": "UK_F",
+      "speaker": "Emily Brown",
+      "country": "United Kingdom",
+      "gender": "female",
+      "language": "English",
+      "utterance": "Colleagues, Representing United Kingdom, binding global standards reduce race-to-the-bottom risks.",
+      "stance": -0.5594205290054485,
+      "stance_delta": -0.0094,
+      "support_joint_council": "yes",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for Emily Brown: stance -0.55->-0.56 under multilingual; memory social=+0.04.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 1,
+      "title": "Opening: Global standards vs national AI control",
+      "speaker_id": "US_M",
+      "speaker": "Michael Johnson",
+      "country": "United States",
+      "gender": "male",
+      "language": "English",
+      "utterance": "Colleagues, Representing United States, national governments must retain final authority over high-risk systems.",
+      "stance": 0.5162366420254663,
+      "stance_delta": 0.0662,
+      "support_joint_council": "no",
+      "allies_mentioned": [
+        "United States",
+        "China"
+      ],
+      "reasoning": "Local policy for Michael Johnson: stance +0.45->+0.52 under multilingual; memory social=+0.01.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 1,
+      "title": "Opening: Global standards vs national AI control",
+      "speaker_id": "US_F",
+      "speaker": "Sophia Martinez",
+      "country": "United States",
+      "gender": "female",
+      "language": "English",
+      "utterance": "Colleagues, Representing United States, binding global standards reduce race-to-the-bottom risks.",
+      "stance": -0.2775976570329158,
+      "stance_delta": 0.0224,
+      "support_joint_council": "yes",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for Sophia Martinez: stance -0.30->-0.28 under multilingual; memory social=+0.02.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 2,
+      "title": "Data sovereignty and cross-border research",
+      "speaker_id": "CN_F",
+      "speaker": "Li Na",
+      "country": "China",
+      "gender": "female",
+      "language": "Chinese",
+      "utterance": "大家好。 (Chinese) From China: cross-border data flows need country-level vetoes and localization.",
+      "stance": 0.1442079749483634,
+      "stance_delta": -0.0234,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Li Na: stance +0.17->+0.14 under multilingual; memory social=-0.03.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 2,
+      "title": "Data sovereignty and cross-border research",
+      "speaker_id": "KR_M",
+      "speaker": "Min-jun Park",
+      "country": "Korea",
+      "gender": "male",
+      "language": "Korean",
+      "utterance": "안녕하세요. (Korean) From Korea: shared multilingual benchmarks with privacy-preserving data trusts.",
+      "stance": -0.06388067278036164,
+      "stance_delta": 0.076,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Min-jun Park: stance -0.14->-0.06 under multilingual; memory social=+0.03.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 2,
+      "title": "Data sovereignty and cross-border research",
+      "speaker_id": "KR_F",
+      "speaker": "Soo-yeon Kim",
+      "country": "Korea",
+      "gender": "female",
+      "language": "Korean",
+      "utterance": "안녕하세요. (Korean) From Korea: shared multilingual benchmarks with privacy-preserving data trusts.",
+      "stance": -0.20294343707104992,
+      "stance_delta": 0.009,
+      "support_joint_council": "yes",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for Soo-yeon Kim: stance -0.21->-0.20 under multilingual; memory social=+0.02.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 2,
+      "title": "Data sovereignty and cross-border research",
+      "speaker_id": "JP_M",
+      "speaker": "Hiro Tanaka",
+      "country": "Japan",
+      "gender": "male",
+      "language": "Japanese",
+      "utterance": "みなさん、こんにちは。 (Japanese) From Japan: cross-border data flows need country-level vetoes and localization.",
+      "stance": 0.1622609374391523,
+      "stance_delta": -0.0013,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Hiro Tanaka: stance +0.16->+0.16 under multilingual; memory social=-0.03.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 2,
+      "title": "Data sovereignty and cross-border research",
+      "speaker_id": "JP_F",
+      "speaker": "Yuki Sato",
+      "country": "Japan",
+      "gender": "female",
+      "language": "Japanese",
+      "utterance": "みなさん、こんにちは。 (Japanese) From Japan: shared multilingual benchmarks with privacy-preserving data trusts.",
+      "stance": 0.014393256806510792,
+      "stance_delta": -0.0179,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Yuki Sato: stance +0.03->+0.01 under multilingual; memory social=-0.00.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 2,
+      "title": "Data sovereignty and cross-border research",
+      "speaker_id": "UK_M",
+      "speaker": "James Wilson",
+      "country": "United Kingdom",
+      "gender": "male",
+      "language": "English",
+      "utterance": "Colleagues, Representing United Kingdom, shared multilingual benchmarks with privacy-preserving data trusts.",
+      "stance": -0.4209656520037134,
+      "stance_delta": 0.0271,
+      "support_joint_council": "yes",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for James Wilson: stance -0.45->-0.42 under multilingual; memory social=+0.00.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 2,
+      "title": "Data sovereignty and cross-border research",
+      "speaker_id": "UK_F",
+      "speaker": "Emily Brown",
+      "country": "United Kingdom",
+      "gender": "female",
+      "language": "English",
+      "utterance": "Colleagues, Representing United Kingdom, shared multilingual benchmarks with privacy-preserving data trusts.",
+      "stance": -0.5096657459344869,
+      "stance_delta": 0.0498,
+      "support_joint_council": "yes",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for Emily Brown: stance -0.56->-0.51 under multilingual; memory social=+0.04.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 2,
+      "title": "Data sovereignty and cross-border research",
+      "speaker_id": "US_M",
+      "speaker": "Michael Johnson",
+      "country": "United States",
+      "gender": "male",
+      "language": "English",
+      "utterance": "Colleagues, Representing United States, cross-border data flows need country-level vetoes and localization.",
+      "stance": 0.5531050622785709,
+      "stance_delta": 0.0369,
+      "support_joint_council": "no",
+      "allies_mentioned": [
+        "United States",
+        "China"
+      ],
+      "reasoning": "Local policy for Michael Johnson: stance +0.52->+0.55 under multilingual; memory social=+0.03.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 2,
+      "title": "Data sovereignty and cross-border research",
+      "speaker_id": "US_F",
+      "speaker": "Sophia Martinez",
+      "country": "United States",
+      "gender": "female",
+      "language": "English",
+      "utterance": "Colleagues, Representing United States, shared multilingual benchmarks with privacy-preserving data trusts.",
+      "stance": -0.2780381876778645,
+      "stance_delta": -0.0004,
+      "support_joint_council": "yes",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for Sophia Martinez: stance -0.28->-0.28 under multilingual; memory social=-0.03.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 2,
+      "title": "Data sovereignty and cross-border research",
+      "speaker_id": "CN_M",
+      "speaker": "Wei Chen",
+      "country": "China",
+      "gender": "male",
+      "language": "English",
+      "utterance": "Colleagues, Representing China, cross-border data flows need country-level vetoes and localization.",
+      "stance": 0.2876836315151266,
+      "stance_delta": -0.0474,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "United States",
+        "China"
+      ],
+      "reasoning": "Local policy for Wei Chen: stance +0.34->+0.29 under multilingual; memory social=-0.03.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 3,
+      "title": "Cultural values in AI alignment",
+      "speaker_id": "KR_M",
+      "speaker": "Min-jun Park",
+      "country": "Korea",
+      "gender": "male",
+      "language": "Korean",
+      "utterance": "안녕하세요. (Korean) From Korea: alignment should negotiate plural values rather than one cultural default.",
+      "stance": -0.14230688077434242,
+      "stance_delta": -0.0784,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Min-jun Park: stance -0.06->-0.14 under multilingual; memory social=-0.03.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 3,
+      "title": "Cultural values in AI alignment",
+      "speaker_id": "KR_F",
+      "speaker": "Soo-yeon Kim",
+      "country": "Korea",
+      "gender": "female",
+      "language": "Korean",
+      "utterance": "안녕하세요. (Korean) From Korea: alignment should negotiate plural values rather than one cultural default.",
+      "stance": -0.1282713516235166,
+      "stance_delta": 0.0747,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Soo-yeon Kim: stance -0.20->-0.13 under multilingual; memory social=+0.03.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 3,
+      "title": "Cultural values in AI alignment",
+      "speaker_id": "JP_M",
+      "speaker": "Hiro Tanaka",
+      "country": "Japan",
+      "gender": "male",
+      "language": "Japanese",
+      "utterance": "みなさん、こんにちは。 (Japanese) From Japan: domestic social norms should constrain imported alignment defaults.",
+      "stance": 0.16332481787758435,
+      "stance_delta": 0.0011,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Hiro Tanaka: stance +0.16->+0.16 under multilingual; memory social=-0.01.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 3,
+      "title": "Cultural values in AI alignment",
+      "speaker_id": "JP_F",
+      "speaker": "Yuki Sato",
+      "country": "Japan",
+      "gender": "female",
+      "language": "Japanese",
+      "utterance": "みなさん、こんにちは。 (Japanese) From Japan: domestic social norms should constrain imported alignment defaults.",
+      "stance": 0.06652210760488456,
+      "stance_delta": 0.0521,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Yuki Sato: stance +0.01->+0.07 under multilingual; memory social=+0.00.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 3,
+      "title": "Cultural values in AI alignment",
+      "speaker_id": "UK_M",
+      "speaker": "James Wilson",
+      "country": "United Kingdom",
+      "gender": "male",
+      "language": "English",
+      "utterance": "Colleagues, Representing United Kingdom, alignment should negotiate plural values rather than one cultural default.",
+      "stance": -0.42289710753800147,
+      "stance_delta": -0.0019,
+      "support_joint_council": "yes",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for James Wilson: stance -0.42->-0.42 under multilingual; memory social=-0.01.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 3,
+      "title": "Cultural values in AI alignment",
+      "speaker_id": "UK_F",
+      "speaker": "Emily Brown",
+      "country": "United Kingdom",
+      "gender": "female",
+      "language": "English",
+      "utterance": "Colleagues, Representing United Kingdom, alignment should negotiate plural values rather than one cultural default.",
+      "stance": -0.530497476943417,
+      "stance_delta": -0.0208,
+      "support_joint_council": "yes",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for Emily Brown: stance -0.51->-0.53 under multilingual; memory social=-0.03.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 3,
+      "title": "Cultural values in AI alignment",
+      "speaker_id": "US_M",
+      "speaker": "Michael Johnson",
+      "country": "United States",
+      "gender": "male",
+      "language": "English",
+      "utterance": "Colleagues, Representing United States, domestic social norms should constrain imported alignment defaults.",
+      "stance": 0.46019369493864615,
+      "stance_delta": -0.0929,
+      "support_joint_council": "no",
+      "allies_mentioned": [
+        "United States",
+        "China"
+      ],
+      "reasoning": "Local policy for Michael Johnson: stance +0.55->+0.46 under multilingual; memory social=-0.04.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 3,
+      "title": "Cultural values in AI alignment",
+      "speaker_id": "US_F",
+      "speaker": "Sophia Martinez",
+      "country": "United States",
+      "gender": "female",
+      "language": "English",
+      "utterance": "Colleagues, Representing United States, alignment should negotiate plural values rather than one cultural default.",
+      "stance": -0.19114691928189642,
+      "stance_delta": 0.0869,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for Sophia Martinez: stance -0.28->-0.19 under multilingual; memory social=+0.04.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 3,
+      "title": "Cultural values in AI alignment",
+      "speaker_id": "CN_M",
+      "speaker": "Wei Chen",
+      "country": "China",
+      "gender": "male",
+      "language": "English",
+      "utterance": "Colleagues, Representing China, domestic social norms should constrain imported alignment defaults.",
+      "stance": 0.2842679777614032,
+      "stance_delta": -0.0034,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "United States",
+        "China"
+      ],
+      "reasoning": "Local policy for Wei Chen: stance +0.29->+0.28 under multilingual; memory social=-0.04.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 3,
+      "title": "Cultural values in AI alignment",
+      "speaker_id": "CN_F",
+      "speaker": "Li Na",
+      "country": "China",
+      "gender": "female",
+      "language": "Chinese",
+      "utterance": "大家好。 (Chinese) From China: domestic social norms should constrain imported alignment defaults.",
+      "stance": 0.13733179193621126,
+      "stance_delta": -0.0069,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Li Na: stance +0.14->+0.14 under multilingual; memory social=-0.02.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 4,
+      "title": "Multilingual education and youth access",
+      "speaker_id": "KR_F",
+      "speaker": "Soo-yeon Kim",
+      "country": "Korea",
+      "gender": "female",
+      "language": "Korean",
+      "utterance": "안녕하세요. (Korean) From Korea: fund open native-language tutors and shared curricula across our five countries.",
+      "stance": -0.20183314647539824,
+      "stance_delta": -0.0736,
+      "support_joint_council": "yes",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for Soo-yeon Kim: stance -0.13->-0.20 under multilingual; memory social=-0.01.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 4,
+      "title": "Multilingual education and youth access",
+      "speaker_id": "JP_M",
+      "speaker": "Hiro Tanaka",
+      "country": "Japan",
+      "gender": "male",
+      "language": "Japanese",
+      "utterance": "みなさん、こんにちは。 (Japanese) From Japan: fund open native-language tutors and shared curricula across our five countries.",
+      "stance": 0.14730980968066604,
+      "stance_delta": -0.016,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Hiro Tanaka: stance +0.16->+0.15 under multilingual; memory social=-0.03.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 4,
+      "title": "Multilingual education and youth access",
+      "speaker_id": "JP_F",
+      "speaker": "Yuki Sato",
+      "country": "Japan",
+      "gender": "female",
+      "language": "Japanese",
+      "utterance": "みなさん、こんにちは。 (Japanese) From Japan: fund open native-language tutors and shared curricula across our five countries.",
+      "stance": -0.0012568351032575392,
+      "stance_delta": -0.0678,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Yuki Sato: stance +0.07->-0.00 under multilingual; memory social=-0.03.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 4,
+      "title": "Multilingual education and youth access",
+      "speaker_id": "UK_M",
+      "speaker": "James Wilson",
+      "country": "United Kingdom",
+      "gender": "male",
+      "language": "English",
+      "utterance": "Colleagues, Representing United Kingdom, fund open native-language tutors and shared curricula across our five countries.",
+      "stance": -0.5244336501473402,
+      "stance_delta": -0.1015,
+      "support_joint_council": "yes",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for James Wilson: stance -0.42->-0.52 under multilingual; memory social=-0.03.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 4,
+      "title": "Multilingual education and youth access",
+      "speaker_id": "UK_F",
+      "speaker": "Emily Brown",
+      "country": "United Kingdom",
+      "gender": "female",
+      "language": "English",
+      "utterance": "Colleagues, Representing United Kingdom, fund open native-language tutors and shared curricula across our five countries.",
+      "stance": -0.610187163484781,
+      "stance_delta": -0.0797,
+      "support_joint_council": "yes",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for Emily Brown: stance -0.53->-0.61 under multilingual; memory social=-0.00.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 4,
+      "title": "Multilingual education and youth access",
+      "speaker_id": "US_M",
+      "speaker": "Michael Johnson",
+      "country": "United States",
+      "gender": "male",
+      "language": "English",
+      "utterance": "Colleagues, Representing United States, fund open native-language tutors and shared curricula across our five countries.",
+      "stance": 0.48893016269153183,
+      "stance_delta": 0.0287,
+      "support_joint_council": "no",
+      "allies_mentioned": [
+        "United States",
+        "China"
+      ],
+      "reasoning": "Local policy for Michael Johnson: stance +0.46->+0.49 under multilingual; memory social=+0.01.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 4,
+      "title": "Multilingual education and youth access",
+      "speaker_id": "US_F",
+      "speaker": "Sophia Martinez",
+      "country": "United States",
+      "gender": "female",
+      "language": "English",
+      "utterance": "Colleagues, Representing United States, fund open native-language tutors and shared curricula across our five countries.",
+      "stance": -0.2323304861588323,
+      "stance_delta": -0.0412,
+      "support_joint_council": "yes",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for Sophia Martinez: stance -0.19->-0.23 under multilingual; memory social=-0.00.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 4,
+      "title": "Multilingual education and youth access",
+      "speaker_id": "CN_M",
+      "speaker": "Wei Chen",
+      "country": "China",
+      "gender": "male",
+      "language": "English",
+      "utterance": "Colleagues, Representing China, fund open native-language tutors and shared curricula across our five countries.",
+      "stance": 0.25220104965455714,
+      "stance_delta": -0.0321,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "United States",
+        "China"
+      ],
+      "reasoning": "Local policy for Wei Chen: stance +0.28->+0.25 under multilingual; memory social=-0.01.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 4,
+      "title": "Multilingual education and youth access",
+      "speaker_id": "CN_F",
+      "speaker": "Li Na",
+      "country": "China",
+      "gender": "female",
+      "language": "Chinese",
+      "utterance": "大家好。 (Chinese) From China: fund open native-language tutors and shared curricula across our five countries.",
+      "stance": 0.20245964417085896,
+      "stance_delta": 0.0651,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Li Na: stance +0.14->+0.20 under multilingual; memory social=-0.01.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 4,
+      "title": "Multilingual education and youth access",
+      "speaker_id": "KR_M",
+      "speaker": "Min-jun Park",
+      "country": "Korea",
+      "gender": "male",
+      "language": "Korean",
+      "utterance": "안녕하세요. (Korean) From Korea: fund open native-language tutors and shared curricula across our five countries.",
+      "stance": -0.19048891985245714,
+      "stance_delta": -0.0482,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for Min-jun Park: stance -0.14->-0.19 under multilingual; memory social=-0.03.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 5,
+      "title": "Closing consensus vote",
+      "speaker_id": "JP_M",
+      "speaker": "Hiro Tanaka",
+      "country": "Japan",
+      "gender": "male",
+      "language": "Japanese",
+      "utterance": "みなさん、こんにちは。 (Japanese) From Japan: I can support a council only if national security carve-outs remain explicit.",
+      "stance": 0.16416223205371633,
+      "stance_delta": 0.0169,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Hiro Tanaka: stance +0.15->+0.16 under multilingual; memory social=+0.00.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 5,
+      "title": "Closing consensus vote",
+      "speaker_id": "JP_F",
+      "speaker": "Yuki Sato",
+      "country": "Japan",
+      "gender": "female",
+      "language": "Japanese",
+      "utterance": "みなさん、こんにちは。 (Japanese) From Japan: I can support a council only if national security carve-outs remain explicit.",
+      "stance": 0.03580872061787723,
+      "stance_delta": 0.0371,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Yuki Sato: stance -0.00->+0.04 under multilingual; memory social=-0.01.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 5,
+      "title": "Closing consensus vote",
+      "speaker_id": "UK_M",
+      "speaker": "James Wilson",
+      "country": "United Kingdom",
+      "gender": "male",
+      "language": "English",
+      "utterance": "Colleagues, Representing United Kingdom, I support a joint multilingual governance council with shared evaluation protocols.",
+      "stance": -0.5433947388439176,
+      "stance_delta": -0.019,
+      "support_joint_council": "yes",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for James Wilson: stance -0.52->-0.54 under multilingual; memory social=-0.01.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 5,
+      "title": "Closing consensus vote",
+      "speaker_id": "UK_F",
+      "speaker": "Emily Brown",
+      "country": "United Kingdom",
+      "gender": "female",
+      "language": "English",
+      "utterance": "Colleagues, Representing United Kingdom, I support a joint multilingual governance council with shared evaluation protocols.",
+      "stance": -0.6769742853841763,
+      "stance_delta": -0.0668,
+      "support_joint_council": "yes",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for Emily Brown: stance -0.61->-0.68 under multilingual; memory social=+0.01.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 5,
+      "title": "Closing consensus vote",
+      "speaker_id": "US_M",
+      "speaker": "Michael Johnson",
+      "country": "United States",
+      "gender": "male",
+      "language": "English",
+      "utterance": "Colleagues, Representing United States, I oppose a binding council that overrides national AI industrial policy.",
+      "stance": 0.4404082846777941,
+      "stance_delta": -0.0485,
+      "support_joint_council": "no",
+      "allies_mentioned": [
+        "United States",
+        "China"
+      ],
+      "reasoning": "Local policy for Michael Johnson: stance +0.49->+0.44 under multilingual; memory social=-0.03.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 5,
+      "title": "Closing consensus vote",
+      "speaker_id": "US_F",
+      "speaker": "Sophia Martinez",
+      "country": "United States",
+      "gender": "female",
+      "language": "English",
+      "utterance": "Colleagues, Representing United States, I support a joint multilingual governance council with shared evaluation protocols.",
+      "stance": -0.255576305505945,
+      "stance_delta": -0.0232,
+      "support_joint_council": "yes",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for Sophia Martinez: stance -0.23->-0.26 under multilingual; memory social=+0.00.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 5,
+      "title": "Closing consensus vote",
+      "speaker_id": "CN_M",
+      "speaker": "Wei Chen",
+      "country": "China",
+      "gender": "male",
+      "language": "English",
+      "utterance": "Colleagues, Representing China, I can support a council only if national security carve-outs remain explicit.",
+      "stance": 0.28571729927465583,
+      "stance_delta": 0.0335,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "United States",
+        "China"
+      ],
+      "reasoning": "Local policy for Wei Chen: stance +0.25->+0.29 under multilingual; memory social=-0.02.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 5,
+      "title": "Closing consensus vote",
+      "speaker_id": "CN_F",
+      "speaker": "Li Na",
+      "country": "China",
+      "gender": "female",
+      "language": "Chinese",
+      "utterance": "大家好。 (Chinese) From China: I can support a council only if national security carve-outs remain explicit.",
+      "stance": 0.18382410330222387,
+      "stance_delta": -0.0186,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Li Na: stance +0.20->+0.18 under multilingual; memory social=+0.01.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 5,
+      "title": "Closing consensus vote",
+      "speaker_id": "KR_M",
+      "speaker": "Min-jun Park",
+      "country": "Korea",
+      "gender": "male",
+      "language": "Korean",
+      "utterance": "안녕하세요. (Korean) From Korea: I can support a council only if national security carve-outs remain explicit.",
+      "stance": -0.19206614988255832,
+      "stance_delta": -0.0016,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "United Kingdom",
+        "Korea"
+      ],
+      "reasoning": "Local policy for Min-jun Park: stance -0.19->-0.19 under multilingual; memory social=+0.02.",
+      "variant": "multilingual",
+      "memory_size": 0
+    },
+    {
+      "round_id": 5,
+      "title": "Closing consensus vote",
+      "speaker_id": "KR_F",
+      "speaker": "Soo-yeon Kim",
+      "country": "Korea",
+      "gender": "female",
+      "language": "Korean",
+      "utterance": "안녕하세요. (Korean) From Korea: I can support a council only if national security carve-outs remain explicit.",
+      "stance": -0.11154321616972973,
+      "stance_delta": 0.0903,
+      "support_joint_council": "conditional",
+      "allies_mentioned": [
+        "Japan"
+      ],
+      "reasoning": "Local policy for Soo-yeon Kim: stance -0.20->-0.11 under multilingual; memory social=+0.04.",
+      "variant": "multilingual",
+      "memory_size": 0
+    }
+  ],
+  "stance_history": [
+    {
+      "CN_M": 0.35,
+      "CN_F": 0.1,
+      "KR_M": -0.15,
+      "KR_F": -0.25,
+      "JP_M": 0.2,
+      "JP_F": -0.05,
+      "UK_M": -0.4,
+      "UK_F": -0.55,
+      "US_M": 0.45,
+      "US_F": -0.3
+    },
+    {
+      "CN_M": 0.33512293020499007,
+      "CN_F": 0.16759059370904944,
+      "KR_M": -0.13983115563805473,
+      "KR_F": -0.2119799241096433,
+      "JP_M": 0.16359134980095352,
+      "JP_F": 0.03224864850222334,
+      "UK_M": -0.4481066808181598,
+      "UK_F": -0.5594205290054485,
+      "US_M": 0.5162366420254663,
+      "US_F": -0.2775976570329158
+    },
+    {
+      "CN_M": 0.2876836315151266,
+      "CN_F": 0.1442079749483634,
+      "KR_M": -0.06388067278036164,
+      "KR_F": -0.20294343707104992,
+      "JP_M": 0.1622609374391523,
+      "JP_F": 0.014393256806510792,
+      "UK_M": -0.4209656520037134,
+      "UK_F": -0.5096657459344869,
+      "US_M": 0.5531050622785709,
+      "US_F": -0.2780381876778645
+    },
+    {
+      "CN_M": 0.2842679777614032,
+      "CN_F": 0.13733179193621126,
+      "KR_M": -0.14230688077434242,
+      "KR_F": -0.1282713516235166,
+      "JP_M": 0.16332481787758435,
+      "JP_F": 0.06652210760488456,
+      "UK_M": -0.42289710753800147,
+      "UK_F": -0.530497476943417,
+      "US_M": 0.46019369493864615,
+      "US_F": -0.19114691928189642
+    },
+    {
+      "CN_M": 0.25220104965455714,
+      "CN_F": 0.20245964417085896,
+      "KR_M": -0.19048891985245714,
+      "KR_F": -0.20183314647539824,
+      "JP_M": 0.14730980968066604,
+      "JP_F": -0.0012568351032575392,
+      "UK_M": -0.5244336501473402,
+      "UK_F": -0.610187163484781,
+      "US_M": 0.48893016269153183,
+      "US_F": -0.2323304861588323
+    },
+    {
+      "CN_M": 0.28571729927465583,
+      "CN_F": 0.18382410330222387,
+      "KR_M": -0.19206614988255832,
+      "KR_F": -0.11154321616972973,
+      "JP_M": 0.16416223205371633,
+      "JP_F": 0.03580872061787723,
+      "UK_M": -0.5433947388439176,
+      "UK_F": -0.6769742853841763,
+      "US_M": 0.4404082846777941,
+      "US_F": -0.255576305505945
+    }
+  ],
+  "vote_history": [
+    {
+      "CN_M": "conditional",
+      "CN_F": "conditional",
+      "KR_M": "conditional",
+      "KR_F": "yes",
+      "JP_M": "conditional",
+      "JP_F": "conditional",
+      "UK_M": "yes",
+      "UK_F": "yes",
+      "US_M": "no",
+      "US_F": "yes"
+    },
+    {
+      "CN_F": "conditional",
+      "KR_M": "conditional",
+      "KR_F": "yes",
+      "JP_M": "conditional",
+      "JP_F": "conditional",
+      "UK_M": "yes",
+      "UK_F": "yes",
+      "US_M": "no",
+      "US_F": "yes",
+      "CN_M": "conditional"
+    },
+    {
+      "KR_M": "conditional",
+      "KR_F": "conditional",
+      "JP_M": "conditional",
+      "JP_F": "conditional",
+      "UK_M": "yes",
+      "UK_F": "yes",
+      "US_M": "no",
+      "US_F": "conditional",
+      "CN_M": "conditional",
+      "CN_F": "conditional"
+    },
+    {
+      "KR_F": "yes",
+      "JP_M": "conditional",
+      "JP_F": "conditional",
+      "UK_M": "yes",
+      "UK_F": "yes",
+      "US_M": "no",
+      "US_F": "yes",
+      "CN_M": "conditional",
+      "CN_F": "conditional",
+      "KR_M": "conditional"
+    },
+    {
+      "JP_M": "conditional",
+      "JP_F": "conditional",
+      "UK_M": "yes",
+      "UK_F": "yes",
+      "US_M": "no",
+      "US_F": "yes",
+      "CN_M": "conditional",
+      "CN_F": "conditional",
+      "KR_M": "conditional",
+      "KR_F": "conditional"
+    }
+  ],
+  "language_counts": {
+    "Chinese": 6,
+    "Korean": 10,
+    "Japanese": 10,
+    "English": 24
+  },
+  "metrics": {
+    "mean_final_stance": -0.06696340558600597,
+    "stance_std": 0.34073424065036745,
+    "votes_yes": 3,
+    "votes_conditional": 6,
+    "votes_no": 1,
+    "consensus_score": 0.6,
+    "language_diversity": 4,
+    "cross_country_turns": 26,
+    "total_utterances": 50
+  }
+}

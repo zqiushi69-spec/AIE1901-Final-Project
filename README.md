@@ -1,54 +1,43 @@
-# AIE1901 Final Project (Option A)
+# AIE1901 Final Project — SummitSim (Option B)
 
-**Course:** Large Language Models for Social Simulations  
-**School:** School of Artificial Intelligence, CUHK Shenzhen  
-**Student:** Qiushi Zhang  
-**Option:** A — Lab5 Schelling LLM simulation + extensions
+Multilingual LLM social simulation of a **Global AI Governance Summit**.
 
-## What's inside
+## Scenario
 
-- `slides.pptx` — presentation
-- `report.pdf` — written report (same structure as slides)
-- `video.mp4` — ≤3 min narrated summary
-- `README.txt` — run instructions for graders
-- `option_a/` — runnable baseline + extensions
-- `lab5/` — original Lab5 notebook and `schelling/` package
-- `AIE1901_Final_GroupX.zip` — submission package (rename GroupX before upload)
-- `figures/` — selected plots
+- **10 delegates**: 5 men + 5 women  
+- Country pairs from **China, Korea, Japan, UK, USA**  
+- Agents are multilingual and deliberate across 5 agenda rounds  
+- Closing vote on a joint multilingual AI governance council  
 
 ## Quick start
 
 ```bash
-cd option_a
+cd option_b
 pip install numpy matplotlib
-python3 run_lab5_baseline.py
-python3 run_option_a.py --backend local --max-steps 60 --seed 7
+python3 run_option_b.py --backend local --seed 7
 ```
 
 Optional real LLM:
 
 ```bash
 export OPENAI_API_KEY=...
-export OPENAI_BASE_URL=https://api.shubiaobiao.cn/v1/
-export OPENAI_MODEL=gpt-4o-mini
-python3 run_option_a.py --backend openai --max-steps 20 --seed 7
+python3 run_option_b.py --backend openai --seed 7
 ```
 
-## Extensions implemented
+Rebuild deliverables:
 
-1. Memory-window ablation (`0 / 3 / 10`)
-2. Prompt personality (`conservative` / `risk_taking`)
-3. Collective utility + moving-cost prompts
+```bash
+python3 build_slides.py
+python3 build_video.py
+```
 
-## Note
+## Deliverables
 
-The API token embedded in the original Lab5 notebook returned HTTP 401 in our test environment. Delivered experiments use a local decision backend with the same prompt/JSON interface for reproducibility.
+- `slides.pptx` — required presentation structure  
+- `video.mp4` — ≤3 minute introduction  
+- `option_b/` — source code, data, figures  
+- `README.txt` — run instructions  
 
-## Generative Agents video
+## Live demo (GitHub Pages)
 
-The submission `video.mp4` is a ≤3-minute narrated summary of
-**Generative Agents: Interactive Simulacra of Human Behavior** (Park et al., 2023):
-memory stream, retrieval (recency/importance/relevance), reflection, planning,
-Smallville sandbox, and emergent social behavior — connected to AIE1901.
-Regenerate with: `python3 build_generative_agents_video.py`
-
+If Pages is enabled: https://zqiushi69-spec.github.io/AIE1901-Final-Project/

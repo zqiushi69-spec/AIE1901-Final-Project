@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build ≤3 min Option A summary video.mp4."""
+"""Build ≤3 min Option B summary video.mp4 (SummitSim)."""
 
 from __future__ import annotations
 
@@ -18,66 +18,62 @@ FPS = 30
 
 SCENES = [
     ("01_title", 7, "title", {
-        "title": "LLM-Schelling Society",
-        "subtitle": "AIE1901 Final Project — Option A",
+        "title": "SummitSim",
+        "subtitle": "AIE1901 Final Project — Option B",
         "lines": [
-            "Lab5 baseline + suggested extensions",
+            "Multilingual LLM conference with 10 delegates",
             "CUHK Shenzhen · Qiushi Zhang",
         ],
     }),
-    ("02_overview", 13, "bullets", {
-        "title": "1. What Option A requires",
+    ("02_overview", 14, "bullets", {
+        "title": "1. Scenario overview",
         "lines": [
-            "Run Lab5 LLM-based Schelling simulation successfully",
-            "Implement two or more notebook suggested extensions",
-            "We implement memory ablation, personality prompts,",
-            "plus collective utility and moving-cost variants",
+            "Ten people: five men and five women",
+            "Country pairs from China, Korea, Japan, UK, and USA",
+            "Each delegate is multilingual and debates AI governance",
+            "Five agenda rounds end in a joint-council vote",
         ],
     }),
-    ("03_design", 14, "bullets", {
+    ("03_design", 14, "figure", {
         "title": "2. System design",
-        "lines": [
-            "Keep Lab5 modular schelling package unchanged",
-            "Each step: select agent & target, ask LLM-style decision",
-            "Prompt includes densities, utilities, and memory",
-            "JSON output: move or stay, with one-sentence reason",
-        ],
+        "image": "architecture.png",
+        "caption": "Profiles → agenda → language choice → LLM JSON turn → metrics",
     }),
-    ("04_baseline", 12, "figure", {
-        "title": "3. Lab5-style baseline run",
-        "image": "lab5_baseline_density.png",
-        "caption": "Initial vs final density after 20 baseline steps",
+    ("04_compare", 14, "figure", {
+        "title": "3. Experiment variants",
+        "image": "compare_variants.png",
+        "caption": "English-only vs multilingual vs facilitated; memory 0/3/10",
     }),
-    ("05_moves", 14, "figure", {
-        "title": "4. Extension results — move ratio",
-        "image": "compare_move_ratio.png",
-        "caption": "Risk-taking moves most; conservative / cost move least",
+    ("05_lang", 12, "figure", {
+        "title": "4. Language diversity in multilingual mode",
+        "image": "multilingual_mem3_languages.png",
+        "caption": "Chinese, Korean, Japanese, and English all appear on the floor",
     }),
-    ("06_utility", 14, "figure", {
-        "title": "5. Extension results — utility gain",
-        "image": "compare_utility_gain.png",
-        "caption": "Collective prompt achieves the largest welfare gain",
+    ("06_stance", 13, "figure", {
+        "title": "5. Stance trajectories",
+        "image": "multilingual_mem3_stances.png",
+        "caption": "Memory and dialogue shift stances toward cooperation",
     }),
-    ("07_heat", 12, "figure", {
-        "title": "6. Collective variant heatmaps",
-        "image": "mem3_collective_heatmaps.png",
-        "caption": "Density and personal utility: initial → final",
+    ("07_votes", 12, "figure", {
+        "title": "6. Closing votes",
+        "image": "multilingual_mem3_votes.png",
+        "caption": "Primary multilingual run: mostly yes / conditional, no hard nos",
     }),
     ("08_insights", 15, "bullets", {
         "title": "7. Insights",
         "lines": [
-            "Prompt objectives strongly shape mobility and welfare",
-            "Memory acts as a soft caution regularizer",
-            "Notebook API token returned 401, so we used a local",
-            "backend with the same interface for reproducibility",
+            "English-only reduces linguistic diversity to one language",
+            "Multilingual turns raise both diversity and consensus",
+            "Facilitation and longer memory further lift agreement",
+            "Prompted cultural personas make deliberation measurable",
         ],
     }),
     ("09_end", 8, "title", {
         "title": "Thanks for watching",
-        "subtitle": "Code, slides, report, and video are in the ZIP",
+        "subtitle": "Code, slides, and video are in the submission ZIP",
         "lines": [
-            "Run: cd option_a && python3 run_option_a.py",
-            "AIE1901 Option A · Qiushi Zhang",
+            "Run: cd option_b && python3 run_option_b.py",
+            "AIE1901 Option B · SummitSim · Qiushi Zhang",
         ],
     }),
 ]
@@ -85,44 +81,44 @@ SCENES = [
 NARRATION = {
     "01_title": (
         "Hello. This is Qiushi Zhang's AIE 1901 final project. "
-        "We chose Option A: run the Lab 5 L L M Schelling simulation and add extensions."
+        "We chose Option B and built SummitSim, a from-scratch L L M social simulation."
     ),
     "02_overview": (
-        "Option A requires a working Lab 5 baseline and at least two suggested explorations. "
-        "We study memory window length, conservative versus risk-taking prompts, "
-        "and also collective utility and moving cost."
+        "The scenario is an international A I governance conference. "
+        "There are ten delegates: five men and five women. "
+        "Each pair comes from China, Korea, Japan, the United Kingdom, or the United States. "
+        "They are multilingual and discuss five agenda topics before a closing vote."
     ),
     "03_design": (
-        "The Lab 5 framework keeps the modular Schelling package unchanged. "
-        "Each step selects an agent and a target neighborhood, then asks an L L M style decision "
-        "with densities, utilities, and short memory. The model must answer in JSON: move or stay."
+        "Architecturally, each agent has a persona, languages, cultural values, and a stance score. "
+        "Each round, the system chooses a speaking language, builds an L L M prompt with memory, "
+        "and requires structured JSON: an utterance, language used, stance update, and council vote."
     ),
-    "04_baseline": (
-        "Here is a local Lab 5 style baseline run. "
-        "After twenty steps, densities redistribute as agents accept or reject moves."
+    "04_compare": (
+        "We compare three language policies: English only, free multilingual exchange, "
+        "and facilitated mediation. We also ablate memory window sizes of zero, three, and ten. "
+        "Facilitation and longer memory increase consensus scores."
     ),
-    "05_moves": (
-        "Comparing extensions, risk-taking agents relocate most often. "
-        "Conservative and moving-cost prompts suppress mobility. "
-        "Adding memory also slightly reduces the move ratio versus no memory."
+    "05_lang": (
+        "In the multilingual setting, Chinese, Korean, Japanese, and English all appear. "
+        "Forcing English collapses diversity to a single language."
     ),
-    "06_utility": (
-        "Global utility gains tell a complementary story. "
-        "The collective prompt yields the largest welfare improvement, "
-        "while risk-taking improves utility with much higher churn."
+    "06_stance": (
+        "Stance trajectories show how dialogue moves agents between nationalist and globalist poles. "
+        "Shared memory softens extremes over successive rounds."
     ),
-    "07_heat": (
-        "These heatmaps show the collective variant. "
-        "Final personal utilities become more favorable as community-aware decisions accumulate."
+    "07_votes": (
+        "In the primary multilingual run, closing votes concentrate on yes and conditional support "
+        "for a joint multilingual governance council."
     ),
     "08_insights": (
-        "Main insight: information and objectives inside the prompt dominate social outcomes. "
-        "A practical challenge was an invalid notebook A P I token, so we used a local decision "
-        "backend with the same interface for reproducible grading, with optional real A P I support."
+        "Main insight: language policy is not only communication convenience; "
+        "it changes measured social outcomes. Multilingual agency plus light facilitation "
+        "improves consensus without erasing cultural voice."
     ),
     "09_end": (
-        "Thank you for watching. The submission ZIP includes slides, report, video, Lab 5 files, "
-        "and runnable Option A code. Please see the README to reproduce the experiments."
+        "Thank you for watching. The submission includes slides, video, README, "
+        "and runnable Option B code under the option_b folder."
     ),
 }
 
@@ -141,7 +137,12 @@ def base_canvas():
     draw = ImageDraw.Draw(img)
     draw.rectangle([0, 0, W, 10], fill=(31, 78, 121))
     draw.rectangle([0, H - 42, W, H], fill=(31, 78, 121))
-    draw.text((36, H - 32), "AIE1901 Final · Option A · Lab5 Schelling", font=font(16), fill=(230, 238, 246))
+    draw.text(
+        (36, H - 32),
+        "AIE1901 Final · Option B · SummitSim",
+        font=font(16),
+        fill=(230, 238, 246),
+    )
     return img
 
 
@@ -210,24 +211,59 @@ def render_scene(kind, payload):
 
 async def synth_voice(text, out_mp3):
     import edge_tts
+
     await edge_tts.Communicate(text, voice="en-US-GuyNeural").save(str(out_mp3))
 
 
 def ffprobe_duration(path: Path) -> float:
-    out = subprocess.check_output([
-        "ffprobe", "-v", "error", "-show_entries", "format=duration",
-        "-of", "default=noprint_wrappers=1:nokey=1", str(path)
-    ], text=True).strip()
+    out = subprocess.check_output(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "default=noprint_wrappers=1:nokey=1",
+            str(path),
+        ],
+        text=True,
+    ).strip()
     return float(out)
 
 
 def make_scene_clip(image, audio, out_mp4, min_duration):
     dur = max(min_duration, ffprobe_duration(audio) + 0.45)
-    subprocess.check_call([
-        "ffmpeg", "-y", "-loop", "1", "-i", str(image), "-i", str(audio),
-        "-c:v", "libx264", "-tune", "stillimage", "-c:a", "aac", "-b:a", "128k",
-        "-pix_fmt", "yuv420p", "-shortest", "-t", f"{dur:.2f}", "-r", str(FPS), str(out_mp4)
-    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.check_call(
+        [
+            "ffmpeg",
+            "-y",
+            "-loop",
+            "1",
+            "-i",
+            str(image),
+            "-i",
+            str(audio),
+            "-c:v",
+            "libx264",
+            "-tune",
+            "stillimage",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "128k",
+            "-pix_fmt",
+            "yuv420p",
+            "-shortest",
+            "-t",
+            f"{dur:.2f}",
+            "-r",
+            str(FPS),
+            str(out_mp4),
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
     return ffprobe_duration(out_mp4)
 
 
@@ -249,11 +285,30 @@ async def main():
 
     concat = TMP / "concat.txt"
     concat.write_text("".join(f"file '{c.name}'\n" for c in clips), encoding="utf-8")
-    subprocess.check_call([
-        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat),
-        "-c:v", "libx264", "-c:a", "aac", "-movflags", "+faststart",
-        "-pix_fmt", "yuv420p", str(OUT)
-    ], cwd=str(TMP), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.check_call(
+        [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "concat",
+            "-safe",
+            "0",
+            "-i",
+            str(concat),
+            "-c:v",
+            "libx264",
+            "-c:a",
+            "aac",
+            "-movflags",
+            "+faststart",
+            "-pix_fmt",
+            "yuv420p",
+            str(OUT),
+        ],
+        cwd=str(TMP),
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
     print(f"Wrote {OUT} ({ffprobe_duration(OUT):.1f}s)")
 
 

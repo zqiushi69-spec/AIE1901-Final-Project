@@ -1,57 +1,64 @@
-AIE1901 Final Project — Option A (Lab5 Schelling + Extensions)
-==============================================================
+AIE1901 Final Project — Option B (SummitSim Multilingual Conference)
+====================================================================
 Course: Large Language Models for Social Simulations
 School of Artificial Intelligence, CUHK Shenzhen
 Student: Qiushi Zhang
 Student ID: [FILL IN]
 Group: Individual / Group [X]
-Option: A (Lab5 notebook + ≥2 suggested extensions)
+Option: B (from-scratch LLM social simulation)
 
 Project summary
 ---------------
-Baseline: Lab5 “Build Your Own LLM Society” Schelling simulation
-(modular schelling/ package + LLM move decision + short memory).
+SummitSim simulates a Global AI Governance Summit with 10 delegates:
+  - 5 men + 5 women
+  - Country pairs: China, Korea, Japan, United Kingdom, United States
+  - Each agent is multilingual (native + English + regional language)
+  - 5 agenda rounds ending in a vote on a joint multilingual council
 
-Implemented extensions from the Lab5 suggestion list:
-  1) Memory-window ablation (0 / 3 / 10)
-  2) Prompt personality (baseline / conservative / risk-taking)
-  3) Extra suggestions also implemented: collective utility + moving cost
+Experimental variants:
+  1) english_only   — English lingua franca only
+  2) multilingual   — prefer shared native/partner languages
+  3) facilitated    — mediator speaks early to bridge positions
+  4) memory ablation — window sizes 0 / 3 / 10
 
 How to run
 ----------
-cd option_a
+cd option_b
 pip install numpy matplotlib
 # optional for real LLM: pip install openai
 
-# Lab5-style baseline (20 steps)
-python3 run_lab5_baseline.py
-
-# Full extension suite (recommended)
-python3 run_option_a.py --backend local --max-steps 60 --seed 7
+# Full experiment suite (recommended; local reproducible backend)
+python3 run_option_b.py --backend local --seed 7
 
 # Real LLM (requires valid key)
-export OPENAI_API_KEY=...          # or SHUBIAOBIAO_API_KEY
-export OPENAI_BASE_URL=https://api.shubiaobiao.cn/v1/
-export OPENAI_MODEL=gpt-4o-mini
-python3 run_option_a.py --backend openai --max-steps 20 --seed 7
+export OPENAI_API_KEY=...
+# optional:
+# export OPENAI_BASE_URL=...
+# export OPENAI_MODEL=gpt-4o-mini
+python3 run_option_b.py --backend openai --seed 7 --max-rounds 5
 
-Note on backend
----------------
-The API token embedded in the original Lab5 notebook returned HTTP 401
-(Invalid token) in this environment. Delivered experiments therefore use a
-local decision engine with the SAME prompt-style interface/JSON contract so
-the pipeline is fully reproducible. Swap in a valid key with --backend openai.
+Rebuild slides / video (optional)
+---------------------------------
+python3 build_slides.py
+python3 build_video.py
+
+Outputs
+-------
+option_b/data/*.json              raw experiment results + transcripts
+option_b/figures/*.png            plots used in slides/video
+slides.pptx                       required slides (5-part structure)
+video.mp4                         ≤3 minute project introduction
+README.txt                        this file
 
 ZIP contents
 ------------
   slides.pptx
-  report.pdf
-  video.mp4                 (≤3 minutes summary)
+  video.mp4
   README.txt
-  option_a/                 runnable Option A code + data + figures
-  lab5/                     original Lab5 notebook + schelling package
-  figures/                  selected figures copied for slides/report
-  code/                     earlier Option B demo (optional extra; not required)
+  option_b/                 SummitSim source + data + figures
+  figures/                  selected figures for slides/video
+  build_slides.py / build_video.py
+  (optional legacy folders from earlier drafts may also appear)
 
 Placeholders to fill before upload
 ----------------------------------
