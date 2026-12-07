@@ -1,0 +1,88 @@
+{
+  "experiments": [
+    {
+      "name": "mem0_baseline",
+      "memory_window": 0,
+      "prompt_style": "baseline",
+      "move_ratio": 0.25,
+      "initial_global_utility": 3.96,
+      "final_global_utility": 5.84,
+      "utility_gain": 1.88,
+      "final_mean_utility": 0.675,
+      "backend": "local",
+      "steps": 60
+    },
+    {
+      "name": "mem3_baseline",
+      "memory_window": 3,
+      "prompt_style": "baseline",
+      "move_ratio": 0.2167,
+      "initial_global_utility": 3.96,
+      "final_global_utility": 5.96,
+      "utility_gain": 2.0,
+      "final_mean_utility": 0.7,
+      "backend": "local",
+      "steps": 60
+    },
+    {
+      "name": "mem10_baseline",
+      "memory_window": 10,
+      "prompt_style": "baseline",
+      "move_ratio": 0.2167,
+      "initial_global_utility": 3.96,
+      "final_global_utility": 5.96,
+      "utility_gain": 2.0,
+      "final_mean_utility": 0.7,
+      "backend": "local",
+      "steps": 60
+    },
+    {
+      "name": "mem3_conservative",
+      "memory_window": 3,
+      "prompt_style": "conservative",
+      "move_ratio": 0.1667,
+      "initial_global_utility": 3.96,
+      "final_global_utility": 6.16,
+      "utility_gain": 2.2,
+      "final_mean_utility": 0.725,
+      "backend": "local",
+      "steps": 60
+    },
+    {
+      "name": "mem3_risk_taking",
+      "memory_window": 3,
+      "prompt_style": "risk_taking",
+      "move_ratio": 0.45,
+      "initial_global_utility": 3.96,
+      "final_global_utility": 6.52,
+      "utility_gain": 2.56,
+      "final_mean_utility": 0.775,
+      "backend": "local",
+      "steps": 60
+    },
+    {
+      "name": "mem3_collective",
+      "memory_window": 3,
+      "prompt_style": "collective",
+      "move_ratio": 0.35,
+      "initial_global_utility": 3.96,
+      "final_global_utility": 7.12,
+      "utility_gain": 3.16,
+      "final_mean_utility": 0.875,
+      "backend": "local",
+      "steps": 60
+    },
+    {
+      "name": "mem3_moving_cost",
+      "memory_window": 3,
+      "prompt_style": "moving_cost",
+      "move_ratio": 0.1833,
+      "initial_global_utility": 3.96,
+      "final_global_utility": 6.12,
+      "utility_gain": 2.16,
+      "final_mean_utility": 0.725,
+      "backend": "local",
+      "steps": 60
+    }
+  ]
+}
