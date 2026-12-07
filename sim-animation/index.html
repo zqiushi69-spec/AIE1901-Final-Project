@@ -3,453 +3,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AIE1901 · Schelling Agent Simulation</title>
+  <title>Generative Agents · Smallville Demo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Instrument+Serif&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg0: #0f1419;
-      --bg1: #172029;
-      --panel: #1c2733;
-      --line: #2c3b4c;
-      --text: #e8eef5;
-      --muted: #9bb0c3;
-      --accent: #3ecf8e;
-      --warn: #f0b429;
-      --stay: #6b8499;
-      --move: #3ecf8e;
-      --cell: #243142;
+      --bg: #0e1620; --panel: #172433; --line: #2b3f55; --text: #eaf2fa;
+      --muted: #9db2c7; --accent: #3dcf8e; --warn: #f0b429;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
+      margin: 0; font-family: "DM Sans", system-ui, sans-serif; color: var(--text);
+      background: radial-gradient(900px 500px at 0% 0%, #1a3344 0%, transparent 55%),
+                  radial-gradient(800px 480px at 100% 10%, #1c3228 0%, transparent 50%), var(--bg);
       min-height: 100vh;
-      font-family: "DM Sans", system-ui, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(1100px 600px at 10% -10%, #1d3a4f 0%, transparent 55%),
-        radial-gradient(900px 500px at 100% 0%, #243528 0%, transparent 50%),
-        var(--bg0);
     }
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 28px 20px 48px;
-    }
-    header h1 {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(2rem, 4vw, 3rem);
-      margin: 0 0 8px;
-      letter-spacing: 0.01em;
-    }
-    header p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 62ch;
-      line-height: 1.55;
-    }
-    .badge {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 4px 10px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-size: 12px;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .layout {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 18px;
-      margin-top: 28px;
-    }
-    @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; }
-    }
-    .panel {
-      background: color-mix(in srgb, var(--panel) 92%, transparent);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
-      backdrop-filter: blur(8px);
-    }
-    .panel h2 {
-      margin: 0 0 12px;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    select, button {
-      font: inherit;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--bg1);
-      color: var(--text);
-      padding: 8px 12px;
-    }
-    button {
-      cursor: pointer;
-      background: #234836;
-      border-color: #2f6b4d;
-    }
-    button.secondary { background: var(--bg1); border-color: var(--line); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 40px; }
+    h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 8px 0 6px; }
+    .sub { color: var(--muted); max-width: 70ch; line-height: 1.5; margin: 0; }
+    .badge { display: inline-block; margin-top: 8px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+    .layout { display: grid; grid-template-columns: 1.25fr .85fr; gap: 16px; margin-top: 22px; }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+    .panel { background: color-mix(in srgb, var(--panel) 94%, transparent); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+    .panel h2 { margin: 0 0 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+    button, select { font: inherit; border-radius: 10px; border: 1px solid var(--line); background: #203246; color: var(--text); padding: 8px 12px; cursor: pointer; }
+    button.primary { background: #234a39; border-color: #2f6d50; }
     button:hover { filter: brightness(1.08); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      aspect-ratio: 1;
-    }
-    .cell {
-      position: relative;
-      border-radius: 12px;
-      background: var(--cell);
-      border: 1px solid var(--line);
-      overflow: hidden;
-      min-height: 78px;
-      transition: border-color 0.2s ease, transform 0.25s ease;
-    }
-    .cell.active-from { border-color: var(--warn); box-shadow: 0 0 0 1px color-mix(in srgb, var(--warn) 50%, transparent); }
-    .cell.active-to { border-color: var(--move); box-shadow: 0 0 0 1px color-mix(in srgb, var(--move) 50%, transparent); }
-    .cell .meta {
-      position: absolute;
-      left: 8px; top: 6px;
-      font-size: 11px;
-      color: var(--muted);
-      z-index: 2;
-    }
-    .cell .count {
-      position: absolute;
-      right: 8px; top: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      z-index: 2;
-    }
-    .dots {
-      position: absolute;
-      inset: 26px 8px 8px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      align-content: flex-start;
-    }
-    .dot {
-      width: 9px; height: 9px;
-      border-radius: 50%;
-      background: #7fd0ff;
-      opacity: 0.9;
-      transition: transform 0.35s ease, opacity 0.35s ease;
-    }
-    .dot.moving {
-      background: var(--accent);
-      animation: pulse 0.7s ease;
-    }
-    @keyframes pulse {
-      0% { transform: scale(1); }
-      40% { transform: scale(1.55); }
-      100% { transform: scale(1); }
-    }
-    .legend {
-      display: flex; gap: 14px; flex-wrap: wrap;
-      margin-top: 12px; font-size: 12px; color: var(--muted);
-    }
-    .legend span::before {
-      content: "";
-      display: inline-block;
-      width: 8px; height: 8px; border-radius: 50%;
-      margin-right: 6px; vertical-align: middle;
-    }
-    .legend .l-agent::before { background: #7fd0ff; }
-    .legend .l-move::before { background: var(--accent); }
-    .legend .l-from::before { background: var(--warn); border-radius: 2px; }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .stat {
-      background: var(--bg1);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-    .stat .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-    .stat .v { font-size: 22px; margin-top: 4px; font-weight: 700; }
-    .log {
-      height: 280px;
-      overflow: auto;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--bg1);
-      padding: 8px;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-    .log-item {
-      padding: 8px 8px;
-      border-radius: 8px;
-      margin-bottom: 6px;
-      border: 1px solid transparent;
-    }
-    .log-item.current {
-      background: color-mix(in srgb, var(--accent) 12%, transparent);
-      border-color: color-mix(in srgb, var(--accent) 35%, transparent);
-    }
-    .tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 999px;
-      margin-right: 6px;
-    }
-    .tag.move { background: color-mix(in srgb, var(--move) 25%, transparent); color: var(--move); }
-    .tag.stay { background: color-mix(in srgb, var(--stay) 25%, transparent); color: #c2d2e0; }
-    .progress {
-      margin-top: 12px;
-      height: 8px;
-      background: var(--bg1);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-    }
-    .progress > i {
-      display: block;
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #2f6b4d, var(--accent));
-      transition: width 0.2s linear;
-    }
-    footer {
-      margin-top: 18px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-    a { color: #8ed0ff; }
+    #map { position: relative; width: 100%; aspect-ratio: 16/11; border-radius: 14px; overflow: hidden; background: linear-gradient(180deg, #1a2b22 0%, #152433 100%); border: 1px solid var(--line); }
+    .place { position: absolute; border-radius: 10px; border: 1px solid #3a5a4a; background: rgba(35, 60, 50, .85); color: #d7ebe0; font-size: 12px; padding: 6px 8px; font-weight: 600; pointer-events: none; }
+    .agent { position: absolute; width: 18px; height: 18px; margin-left: -9px; margin-top: -9px; border-radius: 50%; border: 2px solid #0e1620; transition: left .7s linear, top .7s linear; z-index: 3; display: grid; place-items: center; font-size: 9px; font-weight: 700; color: #04110a; cursor: pointer; }
+    .agent.talk { box-shadow: 0 0 0 4px rgba(61, 207, 142, .35); }
+    .agent.selected { outline: 2px solid var(--warn); }
+    .bubble { position: absolute; z-index: 5; max-width: 220px; padding: 8px 10px; background: rgba(10, 18, 28, .92); border: 1px solid var(--accent); border-radius: 10px; font-size: 12px; line-height: 1.35; color: var(--text); transform: translate(-50%, -120%); pointer-events: none; animation: fade 2.4s ease forwards; }
+    @keyframes fade { 0% { opacity: 0; transform: translate(-50%, -100%); } 15% { opacity: 1; transform: translate(-50%, -120%); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -140%); } }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .stat { background: #132032; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+    .stat .k { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .stat .v { font-size: 18px; font-weight: 700; margin-top: 2px; }
+    .card { background: #132032; border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin-bottom: 8px; min-height: 64px; }
+    .card .label { font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+    .card .body { margin-top: 6px; font-size: 13px; line-height: 1.45; color: #dce7f2; }
+    .log { height: 210px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: #112031; padding: 8px; font-size: 12px; }
+    .log div { padding: 6px 6px; border-bottom: 1px solid rgba(43,63,85,.6); color: var(--muted); }
+    .log strong { color: var(--text); }
+    footer { margin-top: 14px; color: var(--muted); font-size: 12px; }
+    a { color: #8ec8ff; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div class="badge">AIE1901 Option A · Lab5 Schelling</div>
-      <h1>Agent 模拟动画</h1>
-      <p>
-        城市被分成 4×4 个街区。每一步随机选中一个智能体，考虑是否搬到另一个街区。
-        决策来自真实实验日志（本地 LLM 决策后端）。绿色高亮表示本次搬家。
-      </p>
-    </header>
-
+    <div class="badge">Park et al. · Generative Agents Demo</div>
+    <h1>Smallville 演示动画</h1>
+    <p class="sub">可交互演示：智能体在小镇中移动、交谈，并展示 Memory → Reflection → Plan → Act。点击角色可查看记忆与计划。点“播放”看派对邀请如何在小镇扩散。</p>
     <div class="layout">
       <section class="panel">
-        <h2>City Grid</h2>
+        <h2>Sandbox Map</h2>
         <div class="controls">
-          <label>
-            变体
-            <select id="variant"></select>
-          </label>
-          <button id="play">播放</button>
-          <button id="pause" class="secondary">暂停</button>
-          <button id="reset" class="secondary">重置</button>
-          <label>
-            速度
+          <button class="primary" id="play">播放</button>
+          <button id="pause">暂停</button>
+          <button id="step">单步</button>
+          <button id="reset">重置</button>
+          <label>速度
             <select id="speed">
-              <option value="700">慢</option>
-              <option value="380" selected>中</option>
-              <option value="160">快</option>
+              <option value="1400">慢</option>
+              <option value="850" selected>中</option>
+              <option value="450">快</option>
             </select>
           </label>
         </div>
-        <div class="grid" id="grid" aria-label="neighborhood grid"></div>
-        <div class="progress"><i id="bar"></i></div>
-        <div class="legend">
-          <span class="l-agent">居民</span>
-          <span class="l-move">正在搬家</span>
-          <span class="l-from">出发街区</span>
-        </div>
+        <div id="map"></div>
       </section>
-
       <aside class="panel">
-        <h2>Live Decision</h2>
+        <h2>Architecture Live Feed</h2>
         <div class="stats">
-          <div class="stat"><div class="k">Step</div><div class="v" id="stepVal">0</div></div>
-          <div class="stat"><div class="k">Decision</div><div class="v" id="decVal">—</div></div>
-          <div class="stat"><div class="k">Move ratio</div><div class="v" id="moveVal">—</div></div>
-          <div class="stat"><div class="k">Utility gain</div><div class="v" id="utilVal">—</div></div>
+          <div class="stat"><div class="k">Time</div><div class="v" id="time">08:00</div></div>
+          <div class="stat"><div class="k">Step</div><div class="v" id="stepn">0</div></div>
+          <div class="stat"><div class="k">Selected</div><div class="v" id="sel">—</div></div>
+          <div class="stat"><div class="k">Mode</div><div class="v" id="mode">idle</div></div>
         </div>
-        <div id="reason" style="min-height:42px;color:var(--muted);margin-bottom:12px;font-size:14px;"></div>
-        <h2>Decision Log</h2>
+        <div class="card"><div class="label">Perceive / Memory</div><div class="body" id="mem">点击播放开始模拟。</div></div>
+        <div class="card"><div class="label">Reflection</div><div class="body" id="ref">—</div></div>
+        <div class="card"><div class="label">Plan & Act</div><div class="body" id="plan">—</div></div>
+        <h2>Event Log</h2>
         <div class="log" id="log"></div>
       </aside>
     </div>
-
-    <footer>
-      数据来自仓库 <a href="https://github.com/zqiushi69-spec/AIE1901-Final-Project" target="_blank" rel="noreferrer">AIE1901-Final-Project</a>
-      · Option A 扩展对比实验（seed=7, 60 steps）
-    </footer>
+    <footer>Inspired by Generative Agents. Repo: <a href="https://github.com/zqiushi69-spec/AIE1901-Final-Project" target="_blank" rel="noreferrer">AIE1901-Final-Project</a></footer>
   </div>
-
-  
   <script>
-    window.__SIM_DATA__ = {"Q":16,"H":10,"variants":[{"name":"mem3_baseline","prompt_style":"baseline","memory_window":3,"initial_occupied":[9,2,1,9,4,3,5,10,6,6,4,2,8,3,4,4],"metrics":{"move_ratio":0.2167,"utility_gain":2.0,"initial_global_utility":3.96,"final_global_utility":5.96},"decision_log":[{"step":0,"from_block":4,"to_block":4,"decision":"move","reasoning":"Baseline utility rule: gain 0.20 vs threshold 0.00 (mem_penalty=0.00); move.","from_utility":0.8,"to_utility":1.0},{"step":1,"from_block":14,"to_block":6,"decision":"stay","reasoning":"Baseline utility rule: gain 0.00 vs threshold 0.00 (mem_penalty=0.00); stay.","from_utility":0.8,"to_utility":0.8},{"step":2,"from_block":7,"to_block":15,"decision":"move","reasoning":"Baseline utility rule: gain 1.00 vs threshold 0.01 (mem_penalty=0.01); move.","from_utility":0.0,"to_utility":1.0},{"step":3,"from_block":12,"to_block":5,"decision":"move","reasoning":"Baseline utility rule: gain 0.40 vs threshold 0.01 (mem_penalty=0.01); move.","from_utility":0.3999999999999999,"to_utility":0.8},{"step":4,"from_block":4,"to_block":8,"decision":"stay","reasoning":"Baseline utility rule: gain -0.20 vs threshold 0.01 (mem_penalty=0.01); stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":5,"from_block":9,"to_block":11,"decision":"stay","reasoning":"Baseline utility rule: gain -0.20 vs threshold 0.03 (mem_penalty=0.04); stay.","from_utility":0.8,"to_utility":0.6},{"step":6,"from_block":3,"to_block":6,"decision":"move","reasoning":"Baseline utility rule: gain 0.60 vs threshold 0.03 (mem_penalty=0.05); move.","from_utility":0.19999999999999996,"to_utility":0.8},{"step":7,"from_block":9,"to_block":6,"decision":"stay","reasoning":"Baseline utility rule: gain -0.20 vs threshold 0.03 (mem_penalty=0.05); stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":8,"from_block":12,"to_block":11,"decision":"stay","reasoning":"Baseline utility rule: gain -0.00 vs threshold 0.03 (mem_penalty=0.05); stay.","from_utility":0.6000000000000001,"to_utility":0.6},{"step":9,"from_block":10,"to_block":8,"decision":"stay","reasoning":"Baseline utility rule: gain -0.20 vs threshold 0.03 (mem_penalty=0.05); stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":10,"from_block":15,"to_block":2,"decision":"stay","reasoning":"Baseline utility rule: gain -0.60 vs threshold 0.06 (mem_penalty=0.09); stay.","from_utility":1.0,"to_utility":0.4},{"step":11,"from_block":9,"to_block":9,"decision":"stay","reasoning":"Baseline utility rule: gain -0.20 vs threshold 0.04 (mem_penalty=0.06); stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":12,"from_block":13,"to_block":2,"decision":"stay","reasoning":"Baseline utility rule: gain -0.20 vs threshold 0.06 (mem_penalty=0.09); stay.","from_utility":0.6,"to_utility":0.4},{"step":13,"from_block":7,"to_block":11,"decision":"move","reasoning":"Baseline utility rule: gain 0.40 vs threshold 0.04 (mem_penalty=0.06); move.","from_utility":0.19999999999999996,"to_utility":0.6},{"step":14,"from_block":9,"to_block":13,"decision":"stay","reasoning":"Baseline utility rule: gain 0.00 vs threshold 0.03 (mem_penalty=0.05); stay.","from_utility":0.8,"to_utility":0.8},{"step":15,"from_block":8,"to_block":1,"decision":"stay","reasoning":"Baseline utility rule: gain -0.20 vs threshold 0.01 (mem_penalty=0.02); stay.","from_utility":0.8,"to_utility":0.6},{"step":16,"from_block":0,"to_block":13,"decision":"move","reasoning":"Baseline utility rule: gain 0.60 vs threshold 0.01 (mem_penalty=0.02); move.","from_utility":0.19999999999999996,"to_utility":0.8},{"step":17,"from_block":6,"to_block":11,"decision":"stay","reasoning":"Baseline utility rule: gain 0.00 vs threshold 0.01 (mem_penalty=0.02); stay.","from_utility":0.8,"to_utility":0.8},{"step":18,"from_block":7,"to_block":5,"decision":"move","reasoning":"Baseline utility rule: gain 0.60 vs threshold 0.01 (mem_penalty=0.02); move.","from_utility":0.3999999999999999,"to_utility":1.0},{"step":19,"from_block":12,"to_block":15,"decision":"move","reasoning":"Baseline utility rule: gain 0.20 vs threshold 0.01 (mem_penalty=0.01); move.","from_utility":0.6000000000000001,"to_utility":0.8},{"step":20,"from_block":4,"to_block":8,"decision":"stay","reasoning":"Baseline utility rule: gain -0.20 vs threshold 0.01 (mem_penalty=0.01); stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":21,"from_block":13,"to_block":7,"decision":"stay","reasoning":"Baseline utility rule: gain -0.40 vs threshold 0.03 (mem_penalty=0.04); stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":22,"from_block":1,"to_block":12,"decision":"move","reasoning":"Baseline utility rule: gain 0.20 vs threshold 0.06 (mem_penalty=0.08); move.","from_utility":0.4,"to_utility":0.6000000000000001},{"step":23,"from_block":7,"to_block":2,"decision":"stay","reasoning":"Baseline utility rule: gain -0.20 vs threshold 0.08 (mem_penalty=0.11); stay.","from_utility":0.6000000000000001,"to_utility":0.4},{"step":24,"from_block":14,"to_block":3,"decision":"stay","reasoning":"Baseline utility rule: gain -0.60 vs threshold 0.06 (mem_penalty=0.08); stay.","from_utility":0.8,"to_utility":0.19999999999999996},{"step":25,"from_block":4,"to_block":5,"decision":"stay","reasoning":"Baseline utility rule: gain 0.00 vs threshold 0.06 (mem_penalty=0.08); stay.","from_utility":0.8,"to_utility":0.8},{"step":26,"from_block":6,"to_block":2,"decision":"stay","reasoning":"Baseline utility rule: gain -0.40 vs threshold 0.04 (mem_penalty=0.06); stay.","from_utility":0.8,"to_utility":0.4},{"step":27,"from_block":3,"to_block":5,"decision":"move","reasoning":"Baseline utility rule: gain 0.40 vs threshold 0.04 (mem_penalty=0.06); move.","from_utility":0.3999999999999999,"to_utility":0.8},{"step":28,"from_block":13,"to_block":12,"decision":"stay","reasoning":"Baseline utility rule: gain -0.40 vs threshold 0.01 (mem_penalty=0.02); stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":29,"from_block":9,"to_block":7,"decision":"stay","reasoning":"Baseline utility rule: gain -0.40 vs threshold 0.03 (mem_penalty=0.05); stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":30,"from_block":7,"to_block":7,"decision":"stay","reasoning":"Baseline utility rule: gain -0.20 vs threshold 0.06 (mem_penalty=0.08); stay.","from_utility":0.6000000000000001,"to_utility":0.3999999999999999},{"step":31,"from_block":15,"to_block":11,"decision":"stay","reasoning":"Baseline utility rule: gain 0.00 vs threshold 0.08 (mem_penalty=0.12); stay.","from_utility":0.8,"to_utility":0.8},{"step":32,"from_block":0,"to_block":11,"decision":"move","reasoning":"Baseline utility rule: gain 0.40 vs threshold 0.06 (mem_penalty=0.09); move.","from_utility":0.3999999999999999,"to_utility":0.8},{"step":33,"from_block":8,"to_block":2,"decision":"stay","reasoning":"Baseline utility rule: gain -0.40 vs threshold 0.03 (mem_penalty=0.05); stay.","from_utility":0.8,"to_utility":0.4},{"step":34,"from_block":6,"to_block":14,"decision":"move","reasoning":"Baseline utility rule: gain 0.20 vs threshold 0.01 (mem_penalty=0.02); move.","from_utility":0.8,"to_utility":1.0},{"step":35,"from_block":4,"to_block":13,"decision":"move","reasoning":"Baseline utility rule: gain 0.20 vs threshold 0.01 (mem_penalty=0.01); move.","from_utility":0.8,"to_utility":1.0},{"step":36,"from_block":7,"to_block":8,"decision":"stay","reasoning":"Baseline utility rule: gain 0.00 vs threshold 0.01 (mem_penalty=0.01); stay.","from_utility":0.6000000000000001,"to_utility":0.6000000000000001},{"step":37,"from_block":3,"to_block":12,"decision":"stay","reasoning":"Baseline utility rule: gain -0.20 vs threshold 0.03 (mem_penalty=0.04); stay.","from_utility":0.6000000000000001,"to_utility":0.3999999999999999},{"step":38,"from_block":9,"to_block":6,"decision":"stay","reasoning":"Baseline utility rule: gain 0.00 vs threshold 0.06 (mem_penalty=0.08); stay.","from_utility":0.8,"to_utility":0.8},{"step":39,"from_block":12,"to_block":8,"decision":"stay","reasoning":"Baseline utility rule: gain 0.00 vs threshold 0.06 (mem_penalty=0.09); stay.","from_utility":0.6000000000000001,"to_utility":0.6000000000000001},{"step":40,"from_block":7,"to_block":0,"decision":"stay","reasoning":"Baseline utility rule: gain -0.20 vs threshold 0.06 (mem_penalty=0.09); stay.","from_utility":0.6000000000000001,"to_utility":0.3999999999999999},{"step":41,"from_block":11,"to_block":6,"decision":"stay","reasoning":"Baseline utility rule: gain 0.00 vs threshold 0.06 (mem_penalty=0.09); stay.","from_utility":0.8,"to_utility":0.8},{"step":42,"from_block":4,"to_block":8,"decision":"stay","reasoning":"Baseline utility rule: gain 0.00 vs threshold 0.06 (mem_penalty=0.09); stay.","from_utility":0.6,"to_utility":0.6000000000000001},{"step":43,"from_block":8,"to_block":6,"decision":"stay","reasoning":"Baseline utility rule: gain 0.00 vs threshold 0.06 (mem_penalty=0.09); stay.","from_utility":0.8,"to_utility":0.8},{"step":44,"from_block":5,"to_block":7,"decision":"stay","reasoning":"Baseline utility rule: gain -0.40 vs threshold 0.04 (mem_penalty=0.06); stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":45,"from_block":15,"to_block":9,"decision":"stay","reasoning":"Baseline utility rule: gain -0.20 vs threshold 0.06 (mem_penalty=0.09); stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":46,"from_block":10,"to_block":14,"decision":"stay","reasoning":"Baseline utility rule: gain 0.00 vs threshold 0.06 (mem_penalty=0.09); stay.","from_utility":0.8,"to_utility":0.8},{"step":47,"from_block":15,"to_block":8,"decision":"stay","reasoning":"Baseline utility rule: gain -0.20 vs threshold 0.06 (mem_penalty=0.09); stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":48,"from_block":3,"to_block":5,"decision":"stay","reasoning":"Baseline utility rule: gain 0.00 vs threshold 0.06 (mem_penalty=0.09); stay.","from_utility":0.6000000000000001,"to_utility":0.6000000000000001},{"step":49,"from_block":15,"to_block":4,"decision":"stay","reasoning":"Baseline utility rule: gain 0.00 vs threshold 0.06 (mem_penalty=0.09); stay.","from_utility":0.8,"to_utility":0.8},{"step":50,"from_block":11,"to_block":6,"decision":"stay","reasoning":"Baseline utility rule: gain 0.00 vs threshold 0.06 (mem_penalty=0.09); stay.","from_utility":0.8,"to_utility":0.8},{"step":51,"from_block":7,"to_block":7,"decision":"stay","reasoning":"Baseline utility rule: gain -0.20 vs threshold 0.04 (mem_penalty=0.06); stay.","from_utility":0.6000000000000001,"to_utility":0.3999999999999999},{"step":52,"from_block":13,"to_block":10,"decision":"stay","reasoning":"Baseline utility rule: gain 0.00 vs threshold 0.04 (mem_penalty=0.06); stay.","from_utility":1.0,"to_utility":1.0},{"step":53,"from_block":14,"to_block":9,"decision":"stay","reasoning":"Baseline utility rule: gain -0.40 vs threshold 0.04 (mem_penalty=0.06); stay.","from_utility":1.0,"to_utility":0.6000000000000001},{"step":54,"from_block":15,"to_block":7,"decision":"stay","reasoning":"Baseline utility rule: gain -0.40 vs threshold 0.06 (mem_penalty=0.09); stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":55,"from_block":6,"to_block":1,"decision":"stay","reasoning":"Baseline utility rule: gain -0.60 vs threshold 0.06 (mem_penalty=0.09); stay.","from_utility":1.0,"to_utility":0.4},{"step":56,"from_block":9,"to_block":2,"decision":"stay","reasoning":"Baseline utility rule: gain -0.40 vs threshold 0.06 (mem_penalty=0.09); stay.","from_utility":0.8,"to_utility":0.4},{"step":57,"from_block":0,"to_block":3,"decision":"stay","reasoning":"Baseline utility rule: gain -0.20 vs threshold 0.04 (mem_penalty=0.06); stay.","from_utility":0.6000000000000001,"to_utility":0.3999999999999999},{"step":58,"from_block":0,"to_block":15,"decision":"stay","reasoning":"Baseline utility rule: gain 0.00 vs threshold 0.04 (mem_penalty=0.06); stay.","from_utility":0.6000000000000001,"to_utility":0.6000000000000001},{"step":59,"from_block":9,"to_block":1,"decision":"stay","reasoning":"Baseline utility rule: gain -0.40 vs threshold 0.06 (mem_penalty=0.09); stay.","from_utility":0.8,"to_utility":0.4}]},{"name":"mem3_conservative","prompt_style":"conservative","memory_window":3,"initial_occupied":[9,2,1,9,4,3,5,10,6,6,4,2,8,3,4,4],"metrics":{"move_ratio":0.1667,"utility_gain":2.2,"initial_global_utility":3.96,"final_global_utility":6.16},"decision_log":[{"step":0,"from_block":4,"to_block":4,"decision":"stay","reasoning":"Conservative rule: gain 0.20 vs threshold 0.22; stay.","from_utility":0.8,"to_utility":1.0},{"step":1,"from_block":14,"to_block":6,"decision":"stay","reasoning":"Conservative rule: gain 0.00 vs threshold 0.23; stay.","from_utility":0.8,"to_utility":0.8},{"step":2,"from_block":7,"to_block":15,"decision":"move","reasoning":"Conservative rule: gain 1.00 vs threshold 0.24; move.","from_utility":0.0,"to_utility":1.0},{"step":3,"from_block":12,"to_block":5,"decision":"move","reasoning":"Conservative rule: gain 0.40 vs threshold 0.24; move.","from_utility":0.3999999999999999,"to_utility":0.8},{"step":4,"from_block":4,"to_block":8,"decision":"stay","reasoning":"Conservative rule: gain -0.20 vs threshold 0.23; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":5,"from_block":9,"to_block":11,"decision":"stay","reasoning":"Conservative rule: gain -0.20 vs threshold 0.26; stay.","from_utility":0.8,"to_utility":0.6},{"step":6,"from_block":3,"to_block":6,"decision":"move","reasoning":"Conservative rule: gain 0.60 vs threshold 0.27; move.","from_utility":0.19999999999999996,"to_utility":0.8},{"step":7,"from_block":9,"to_block":6,"decision":"stay","reasoning":"Conservative rule: gain -0.20 vs threshold 0.27; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":8,"from_block":12,"to_block":11,"decision":"stay","reasoning":"Conservative rule: gain -0.00 vs threshold 0.27; stay.","from_utility":0.6000000000000001,"to_utility":0.6},{"step":9,"from_block":10,"to_block":8,"decision":"stay","reasoning":"Conservative rule: gain -0.20 vs threshold 0.27; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":10,"from_block":15,"to_block":2,"decision":"stay","reasoning":"Conservative rule: gain -0.60 vs threshold 0.31; stay.","from_utility":1.0,"to_utility":0.4},{"step":11,"from_block":9,"to_block":9,"decision":"stay","reasoning":"Conservative rule: gain -0.20 vs threshold 0.28; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":12,"from_block":13,"to_block":2,"decision":"stay","reasoning":"Conservative rule: gain -0.20 vs threshold 0.31; stay.","from_utility":0.6,"to_utility":0.4},{"step":13,"from_block":7,"to_block":11,"decision":"move","reasoning":"Conservative rule: gain 0.40 vs threshold 0.28; move.","from_utility":0.19999999999999996,"to_utility":0.6},{"step":14,"from_block":9,"to_block":13,"decision":"stay","reasoning":"Conservative rule: gain 0.00 vs threshold 0.27; stay.","from_utility":0.8,"to_utility":0.8},{"step":15,"from_block":8,"to_block":1,"decision":"stay","reasoning":"Conservative rule: gain -0.20 vs threshold 0.24; stay.","from_utility":0.8,"to_utility":0.6},{"step":16,"from_block":0,"to_block":13,"decision":"move","reasoning":"Conservative rule: gain 0.60 vs threshold 0.24; move.","from_utility":0.19999999999999996,"to_utility":0.8},{"step":17,"from_block":6,"to_block":11,"decision":"stay","reasoning":"Conservative rule: gain 0.00 vs threshold 0.24; stay.","from_utility":0.8,"to_utility":0.8},{"step":18,"from_block":7,"to_block":5,"decision":"move","reasoning":"Conservative rule: gain 0.60 vs threshold 0.24; move.","from_utility":0.3999999999999999,"to_utility":1.0},{"step":19,"from_block":12,"to_block":15,"decision":"stay","reasoning":"Conservative rule: gain 0.20 vs threshold 0.23; stay.","from_utility":0.6000000000000001,"to_utility":0.8},{"step":20,"from_block":4,"to_block":8,"decision":"stay","reasoning":"Conservative rule: gain -0.20 vs threshold 0.24; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":21,"from_block":13,"to_block":7,"decision":"stay","reasoning":"Conservative rule: gain -0.40 vs threshold 0.27; stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":22,"from_block":1,"to_block":13,"decision":"move","reasoning":"Conservative rule: gain 0.60 vs threshold 0.31; move.","from_utility":0.4,"to_utility":1.0},{"step":23,"from_block":7,"to_block":2,"decision":"stay","reasoning":"Conservative rule: gain -0.20 vs threshold 0.30; stay.","from_utility":0.6000000000000001,"to_utility":0.4},{"step":24,"from_block":13,"to_block":3,"decision":"stay","reasoning":"Conservative rule: gain -0.80 vs threshold 0.27; stay.","from_utility":1.0,"to_utility":0.19999999999999996},{"step":25,"from_block":4,"to_block":5,"decision":"stay","reasoning":"Conservative rule: gain 0.00 vs threshold 0.27; stay.","from_utility":0.8,"to_utility":0.8},{"step":26,"from_block":6,"to_block":2,"decision":"stay","reasoning":"Conservative rule: gain -0.40 vs threshold 0.28; stay.","from_utility":0.8,"to_utility":0.4},{"step":27,"from_block":3,"to_block":5,"decision":"move","reasoning":"Conservative rule: gain 0.40 vs threshold 0.28; move.","from_utility":0.3999999999999999,"to_utility":0.8},{"step":28,"from_block":13,"to_block":12,"decision":"stay","reasoning":"Conservative rule: gain -0.60 vs threshold 0.24; stay.","from_utility":1.0,"to_utility":0.3999999999999999},{"step":29,"from_block":9,"to_block":7,"decision":"stay","reasoning":"Conservative rule: gain -0.40 vs threshold 0.27; stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":30,"from_block":7,"to_block":7,"decision":"stay","reasoning":"Conservative rule: gain -0.20 vs threshold 0.30; stay.","from_utility":0.6000000000000001,"to_utility":0.3999999999999999},{"step":31,"from_block":15,"to_block":11,"decision":"stay","reasoning":"Conservative rule: gain -0.20 vs threshold 0.34; stay.","from_utility":1.0,"to_utility":0.8},{"step":32,"from_block":0,"to_block":11,"decision":"move","reasoning":"Conservative rule: gain 0.40 vs threshold 0.31; move.","from_utility":0.3999999999999999,"to_utility":0.8},{"step":33,"from_block":8,"to_block":2,"decision":"stay","reasoning":"Conservative rule: gain -0.40 vs threshold 0.27; stay.","from_utility":0.8,"to_utility":0.4},{"step":34,"from_block":6,"to_block":15,"decision":"stay","reasoning":"Conservative rule: gain 0.00 vs threshold 0.24; stay.","from_utility":0.8,"to_utility":0.8},{"step":35,"from_block":4,"to_block":13,"decision":"stay","reasoning":"Conservative rule: gain 0.00 vs threshold 0.24; stay.","from_utility":0.8,"to_utility":0.8},{"step":36,"from_block":7,"to_block":9,"decision":"stay","reasoning":"Conservative rule: gain 0.00 vs threshold 0.25; stay.","from_utility":0.6000000000000001,"to_utility":0.6000000000000001},{"step":37,"from_block":3,"to_block":13,"decision":"stay","reasoning":"Conservative rule: gain 0.20 vs threshold 0.28; stay.","from_utility":0.6000000000000001,"to_utility":0.8},{"step":38,"from_block":9,"to_block":6,"decision":"stay","reasoning":"Conservative rule: gain -0.20 vs threshold 0.28; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":39,"from_block":12,"to_block":8,"decision":"stay","reasoning":"Conservative rule: gain 0.00 vs threshold 0.31; stay.","from_utility":0.6000000000000001,"to_utility":0.6000000000000001},{"step":40,"from_block":7,"to_block":0,"decision":"stay","reasoning":"Conservative rule: gain -0.20 vs threshold 0.31; stay.","from_utility":0.6000000000000001,"to_utility":0.3999999999999999},{"step":41,"from_block":10,"to_block":7,"decision":"stay","reasoning":"Conservative rule: gain -0.40 vs threshold 0.34; stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":42,"from_block":4,"to_block":8,"decision":"stay","reasoning":"Conservative rule: gain -0.20 vs threshold 0.34; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":43,"from_block":8,"to_block":7,"decision":"stay","reasoning":"Conservative rule: gain -0.40 vs threshold 0.34; stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":44,"from_block":5,"to_block":8,"decision":"stay","reasoning":"Conservative rule: gain -0.20 vs threshold 0.34; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":45,"from_block":15,"to_block":10,"decision":"stay","reasoning":"Conservative rule: gain 0.00 vs threshold 0.34; stay.","from_utility":1.0,"to_utility":1.0},{"step":46,"from_block":9,"to_block":14,"decision":"stay","reasoning":"Conservative rule: gain 0.20 vs threshold 0.31; stay.","from_utility":0.8,"to_utility":1.0},{"step":47,"from_block":15,"to_block":9,"decision":"stay","reasoning":"Conservative rule: gain -0.40 vs threshold 0.28; stay.","from_utility":1.0,"to_utility":0.6000000000000001},{"step":48,"from_block":3,"to_block":5,"decision":"stay","reasoning":"Conservative rule: gain 0.00 vs threshold 0.28; stay.","from_utility":0.6000000000000001,"to_utility":0.6000000000000001},{"step":49,"from_block":15,"to_block":4,"decision":"stay","reasoning":"Conservative rule: gain 0.00 vs threshold 0.31; stay.","from_utility":1.0,"to_utility":1.0},{"step":50,"from_block":11,"to_block":6,"decision":"stay","reasoning":"Conservative rule: gain -0.20 vs threshold 0.31; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":51,"from_block":6,"to_block":8,"decision":"stay","reasoning":"Conservative rule: gain -0.20 vs threshold 0.31; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":52,"from_block":12,"to_block":10,"decision":"move","reasoning":"Conservative rule: gain 0.40 vs threshold 0.31; move.","from_utility":0.6000000000000001,"to_utility":1.0},{"step":53,"from_block":13,"to_block":10,"decision":"stay","reasoning":"Conservative rule: gain -0.20 vs threshold 0.30; stay.","from_utility":1.0,"to_utility":0.8},{"step":54,"from_block":15,"to_block":8,"decision":"stay","reasoning":"Conservative rule: gain -0.40 vs threshold 0.27; stay.","from_utility":1.0,"to_utility":0.6000000000000001},{"step":55,"from_block":6,"to_block":1,"decision":"stay","reasoning":"Conservative rule: gain -0.40 vs threshold 0.27; stay.","from_utility":0.8,"to_utility":0.4},{"step":56,"from_block":9,"to_block":2,"decision":"stay","reasoning":"Conservative rule: gain -0.40 vs threshold 0.28; stay.","from_utility":0.8,"to_utility":0.4},{"step":57,"from_block":0,"to_block":3,"decision":"stay","reasoning":"Conservative rule: gain -0.20 vs threshold 0.28; stay.","from_utility":0.6000000000000001,"to_utility":0.3999999999999999},{"step":58,"from_block":0,"to_block":15,"decision":"stay","reasoning":"Conservative rule: gain 0.20 vs threshold 0.28; stay.","from_utility":0.6000000000000001,"to_utility":0.8},{"step":59,"from_block":8,"to_block":1,"decision":"stay","reasoning":"Conservative rule: gain -0.40 vs threshold 0.28; stay.","from_utility":0.8,"to_utility":0.4}]},{"name":"mem3_risk_taking","prompt_style":"risk_taking","memory_window":3,"initial_occupied":[9,2,1,9,4,3,5,10,6,6,4,2,8,3,4,4],"metrics":{"move_ratio":0.45,"utility_gain":2.56,"initial_global_utility":3.96,"final_global_utility":6.52},"decision_log":[{"step":0,"from_block":4,"to_block":4,"decision":"move","reasoning":"Risk-taking rule: gain 0.20, explore=False; move.","from_utility":0.8,"to_utility":1.0},{"step":1,"from_block":14,"to_block":6,"decision":"move","reasoning":"Risk-taking rule: gain 0.00, explore=False; move.","from_utility":0.8,"to_utility":0.8},{"step":2,"from_block":6,"to_block":15,"decision":"move","reasoning":"Risk-taking rule: gain 0.20, explore=False; move.","from_utility":0.8,"to_utility":1.0},{"step":3,"from_block":12,"to_block":5,"decision":"move","reasoning":"Risk-taking rule: gain 0.40, explore=True; move.","from_utility":0.3999999999999999,"to_utility":0.8},{"step":4,"from_block":4,"to_block":9,"decision":"stay","reasoning":"Risk-taking rule: gain -0.20, explore=False; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":5,"from_block":8,"to_block":11,"decision":"stay","reasoning":"Risk-taking rule: gain -0.20, explore=False; stay.","from_utility":0.8,"to_utility":0.6},{"step":6,"from_block":3,"to_block":6,"decision":"move","reasoning":"Risk-taking rule: gain 0.60, explore=True; move.","from_utility":0.19999999999999996,"to_utility":0.8},{"step":7,"from_block":9,"to_block":6,"decision":"stay","reasoning":"Risk-taking rule: gain -0.20, explore=False; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":8,"from_block":12,"to_block":11,"decision":"move","reasoning":"Risk-taking rule: gain -0.00, explore=True; move.","from_utility":0.6000000000000001,"to_utility":0.6},{"step":9,"from_block":10,"to_block":8,"decision":"stay","reasoning":"Risk-taking rule: gain -0.20, explore=False; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":10,"from_block":15,"to_block":2,"decision":"stay","reasoning":"Risk-taking rule: gain -0.60, explore=True; stay.","from_utility":1.0,"to_utility":0.4},{"step":11,"from_block":9,"to_block":10,"decision":"move","reasoning":"Risk-taking rule: gain 0.20, explore=True; move.","from_utility":0.8,"to_utility":1.0},{"step":12,"from_block":13,"to_block":2,"decision":"stay","reasoning":"Risk-taking rule: gain -0.20, explore=False; stay.","from_utility":0.6,"to_utility":0.4},{"step":13,"from_block":7,"to_block":11,"decision":"move","reasoning":"Risk-taking rule: gain 0.80, explore=False; move.","from_utility":0.0,"to_utility":0.8},{"step":14,"from_block":9,"to_block":13,"decision":"stay","reasoning":"Risk-taking rule: gain -0.20, explore=False; stay.","from_utility":1.0,"to_utility":0.8},{"step":15,"from_block":7,"to_block":1,"decision":"move","reasoning":"Risk-taking rule: gain 0.40, explore=False; move.","from_utility":0.19999999999999996,"to_utility":0.6},{"step":16,"from_block":0,"to_block":13,"decision":"move","reasoning":"Risk-taking rule: gain 0.60, explore=False; move.","from_utility":0.19999999999999996,"to_utility":0.8},{"step":17,"from_block":6,"to_block":11,"decision":"move","reasoning":"Risk-taking rule: gain 0.20, explore=False; move.","from_utility":0.8,"to_utility":1.0},{"step":18,"from_block":7,"to_block":5,"decision":"move","reasoning":"Risk-taking rule: gain 0.60, explore=False; move.","from_utility":0.3999999999999999,"to_utility":1.0},{"step":19,"from_block":12,"to_block":15,"decision":"move","reasoning":"Risk-taking rule: gain 0.00, explore=False; move.","from_utility":0.8,"to_utility":0.8},{"step":20,"from_block":4,"to_block":8,"decision":"stay","reasoning":"Risk-taking rule: gain -0.20, explore=False; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":21,"from_block":13,"to_block":7,"decision":"stay","reasoning":"Risk-taking rule: gain -0.40, explore=True; stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":22,"from_block":1,"to_block":13,"decision":"move","reasoning":"Risk-taking rule: gain 0.40, explore=False; move.","from_utility":0.6,"to_utility":1.0},{"step":23,"from_block":7,"to_block":2,"decision":"stay","reasoning":"Risk-taking rule: gain -0.20, explore=False; stay.","from_utility":0.6000000000000001,"to_utility":0.4},{"step":24,"from_block":13,"to_block":4,"decision":"move","reasoning":"Risk-taking rule: gain 0.00, explore=False; move.","from_utility":1.0,"to_utility":1.0},{"step":25,"from_block":3,"to_block":5,"decision":"move","reasoning":"Risk-taking rule: gain 0.40, explore=True; move.","from_utility":0.3999999999999999,"to_utility":0.8},{"step":26,"from_block":6,"to_block":2,"decision":"stay","reasoning":"Risk-taking rule: gain -0.60, explore=False; stay.","from_utility":1.0,"to_utility":0.4},{"step":27,"from_block":3,"to_block":6,"decision":"move","reasoning":"Risk-taking rule: gain 0.20, explore=False; move.","from_utility":0.6000000000000001,"to_utility":0.8},{"step":28,"from_block":13,"to_block":12,"decision":"move","reasoning":"Risk-taking rule: gain 0.00, explore=False; move.","from_utility":0.8,"to_utility":0.8},{"step":29,"from_block":9,"to_block":8,"decision":"stay","reasoning":"Risk-taking rule: gain -0.40, explore=False; stay.","from_utility":1.0,"to_utility":0.6000000000000001},{"step":30,"from_block":7,"to_block":7,"decision":"stay","reasoning":"Risk-taking rule: gain -0.20, explore=False; stay.","from_utility":0.6000000000000001,"to_utility":0.3999999999999999},{"step":31,"from_block":15,"to_block":12,"decision":"stay","reasoning":"Risk-taking rule: gain -0.20, explore=False; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":32,"from_block":0,"to_block":12,"decision":"move","reasoning":"Risk-taking rule: gain 0.20, explore=False; move.","from_utility":0.3999999999999999,"to_utility":0.6000000000000001},{"step":33,"from_block":8,"to_block":2,"decision":"stay","reasoning":"Risk-taking rule: gain -0.40, explore=True; stay.","from_utility":0.8,"to_utility":0.4},{"step":34,"from_block":6,"to_block":14,"decision":"move","reasoning":"Risk-taking rule: gain 0.00, explore=True; move.","from_utility":0.8,"to_utility":0.8},{"step":35,"from_block":4,"to_block":13,"decision":"stay","reasoning":"Risk-taking rule: gain -0.20, explore=False; stay.","from_utility":1.0,"to_utility":0.8},{"step":36,"from_block":7,"to_block":9,"decision":"move","reasoning":"Risk-taking rule: gain 0.20, explore=False; move.","from_utility":0.6000000000000001,"to_utility":0.8},{"step":37,"from_block":3,"to_block":13,"decision":"move","reasoning":"Risk-taking rule: gain 0.00, explore=False; move.","from_utility":0.8,"to_utility":0.8},{"step":38,"from_block":9,"to_block":6,"decision":"move","reasoning":"Risk-taking rule: gain 0.00, explore=False; move.","from_utility":0.8,"to_utility":0.8},{"step":39,"from_block":12,"to_block":8,"decision":"move","reasoning":"Risk-taking rule: gain 0.00, explore=False; move.","from_utility":0.6000000000000001,"to_utility":0.6000000000000001},{"step":40,"from_block":7,"to_block":0,"decision":"stay","reasoning":"Risk-taking rule: gain -0.40, explore=False; stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":41,"from_block":10,"to_block":7,"decision":"stay","reasoning":"Risk-taking rule: gain -0.40, explore=False; stay.","from_utility":1.0,"to_utility":0.6000000000000001},{"step":42,"from_block":4,"to_block":8,"decision":"stay","reasoning":"Risk-taking rule: gain -0.60, explore=False; stay.","from_utility":1.0,"to_utility":0.3999999999999999},{"step":43,"from_block":8,"to_block":7,"decision":"stay","reasoning":"Risk-taking rule: gain 0.00, explore=False; stay.","from_utility":0.6000000000000001,"to_utility":0.6000000000000001},{"step":44,"from_block":5,"to_block":8,"decision":"stay","reasoning":"Risk-taking rule: gain -0.40, explore=False; stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":45,"from_block":15,"to_block":9,"decision":"stay","reasoning":"Risk-taking rule: gain 0.00, explore=False; stay.","from_utility":0.8,"to_utility":0.8},{"step":46,"from_block":10,"to_block":14,"decision":"stay","reasoning":"Risk-taking rule: gain 0.00, explore=False; stay.","from_utility":1.0,"to_utility":1.0},{"step":47,"from_block":15,"to_block":9,"decision":"move","reasoning":"Risk-taking rule: gain 0.00, explore=False; move.","from_utility":0.8,"to_utility":0.8},{"step":48,"from_block":3,"to_block":5,"decision":"stay","reasoning":"Risk-taking rule: gain -0.40, explore=False; stay.","from_utility":1.0,"to_utility":0.6000000000000001},{"step":49,"from_block":15,"to_block":4,"decision":"stay","reasoning":"Risk-taking rule: gain -0.20, explore=False; stay.","from_utility":1.0,"to_utility":0.8},{"step":50,"from_block":11,"to_block":6,"decision":"stay","reasoning":"Risk-taking rule: gain -0.40, explore=False; stay.","from_utility":1.0,"to_utility":0.6000000000000001},{"step":51,"from_block":6,"to_block":8,"decision":"stay","reasoning":"Risk-taking rule: gain -0.40, explore=True; stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":52,"from_block":12,"to_block":10,"decision":"stay","reasoning":"Risk-taking rule: gain 0.00, explore=False; stay.","from_utility":0.8,"to_utility":0.8},{"step":53,"from_block":13,"to_block":10,"decision":"stay","reasoning":"Risk-taking rule: gain 0.00, explore=False; stay.","from_utility":0.8,"to_utility":0.8},{"step":54,"from_block":15,"to_block":7,"decision":"stay","reasoning":"Risk-taking rule: gain -0.40, explore=False; stay.","from_utility":1.0,"to_utility":0.6000000000000001},{"step":55,"from_block":6,"to_block":1,"decision":"stay","reasoning":"Risk-taking rule: gain -0.20, explore=False; stay.","from_utility":0.8,"to_utility":0.6},{"step":56,"from_block":9,"to_block":2,"decision":"stay","reasoning":"Risk-taking rule: gain -0.40, explore=True; stay.","from_utility":0.8,"to_utility":0.4},{"step":57,"from_block":0,"to_block":3,"decision":"move","reasoning":"Risk-taking rule: gain 0.20, explore=False; move.","from_utility":0.6000000000000001,"to_utility":0.8},{"step":58,"from_block":0,"to_block":15,"decision":"move","reasoning":"Risk-taking rule: gain 0.00, explore=False; move.","from_utility":0.8,"to_utility":0.8},{"step":59,"from_block":9,"to_block":1,"decision":"stay","reasoning":"Risk-taking rule: gain -0.20, explore=False; stay.","from_utility":0.8,"to_utility":0.6}]},{"name":"mem3_collective","prompt_style":"collective","memory_window":3,"initial_occupied":[9,2,1,9,4,3,5,10,6,6,4,2,8,3,4,4],"metrics":{"move_ratio":0.35,"utility_gain":3.16,"initial_global_utility":3.96,"final_global_utility":7.12},"decision_log":[{"step":0,"from_block":4,"to_block":4,"decision":"move","reasoning":"Collective rule: social\u0394=0.40, personal\u0394=0.20; move.","from_utility":0.8,"to_utility":1.0},{"step":1,"from_block":14,"to_block":6,"decision":"stay","reasoning":"Collective rule: social\u0394=-1.60, personal\u0394=0.00; stay.","from_utility":0.8,"to_utility":0.8},{"step":2,"from_block":7,"to_block":15,"decision":"move","reasoning":"Collective rule: social\u0394=3.60, personal\u0394=1.00; move.","from_utility":0.0,"to_utility":1.0},{"step":3,"from_block":12,"to_block":5,"decision":"move","reasoning":"Collective rule: social\u0394=2.40, personal\u0394=0.40; move.","from_utility":0.3999999999999999,"to_utility":0.8},{"step":4,"from_block":4,"to_block":8,"decision":"stay","reasoning":"Collective rule: social\u0394=-2.00, personal\u0394=-0.20; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":5,"from_block":9,"to_block":11,"decision":"move","reasoning":"Collective rule: social\u0394=1.20, personal\u0394=-0.20; move.","from_utility":0.8,"to_utility":0.6},{"step":6,"from_block":3,"to_block":6,"decision":"move","reasoning":"Collective rule: social\u0394=1.20, personal\u0394=0.60; move.","from_utility":0.19999999999999996,"to_utility":0.8},{"step":7,"from_block":9,"to_block":6,"decision":"stay","reasoning":"Collective rule: social\u0394=-2.40, personal\u0394=-0.40; stay.","from_utility":1.0,"to_utility":0.6000000000000001},{"step":8,"from_block":12,"to_block":11,"decision":"move","reasoning":"Collective rule: social\u0394=2.00, personal\u0394=0.20; move.","from_utility":0.6000000000000001,"to_utility":0.8},{"step":9,"from_block":11,"to_block":8,"decision":"stay","reasoning":"Collective rule: social\u0394=-2.00, personal\u0394=-0.20; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":10,"from_block":15,"to_block":2,"decision":"stay","reasoning":"Collective rule: social\u0394=-1.20, personal\u0394=-0.60; stay.","from_utility":1.0,"to_utility":0.4},{"step":11,"from_block":9,"to_block":9,"decision":"stay","reasoning":"Collective rule: social\u0394=-2.00, personal\u0394=-0.20; stay.","from_utility":1.0,"to_utility":0.8},{"step":12,"from_block":13,"to_block":2,"decision":"stay","reasoning":"Collective rule: social\u0394=-0.40, personal\u0394=-0.20; stay.","from_utility":0.6,"to_utility":0.4},{"step":13,"from_block":7,"to_block":11,"decision":"move","reasoning":"Collective rule: social\u0394=3.20, personal\u0394=0.80; move.","from_utility":0.19999999999999996,"to_utility":1.0},{"step":14,"from_block":9,"to_block":13,"decision":"stay","reasoning":"Collective rule: social\u0394=-0.40, personal\u0394=-0.20; stay.","from_utility":1.0,"to_utility":0.8},{"step":15,"from_block":8,"to_block":1,"decision":"move","reasoning":"Collective rule: social\u0394=1.20, personal\u0394=-0.20; move.","from_utility":0.8,"to_utility":0.6},{"step":16,"from_block":0,"to_block":13,"decision":"move","reasoning":"Collective rule: social\u0394=2.80, personal\u0394=0.60; move.","from_utility":0.19999999999999996,"to_utility":0.8},{"step":17,"from_block":6,"to_block":11,"decision":"stay","reasoning":"Collective rule: social\u0394=0.00, personal\u0394=0.00; stay.","from_utility":0.8,"to_utility":0.8},{"step":18,"from_block":7,"to_block":5,"decision":"move","reasoning":"Collective rule: social\u0394=2.80, personal\u0394=0.60; move.","from_utility":0.3999999999999999,"to_utility":1.0},{"step":19,"from_block":12,"to_block":15,"decision":"stay","reasoning":"Collective rule: social\u0394=0.00, personal\u0394=0.00; stay.","from_utility":0.8,"to_utility":0.8},{"step":20,"from_block":4,"to_block":8,"decision":"stay","reasoning":"Collective rule: social\u0394=-1.60, personal\u0394=0.00; stay.","from_utility":0.8,"to_utility":0.8},{"step":21,"from_block":13,"to_block":7,"decision":"stay","reasoning":"Collective rule: social\u0394=-2.40, personal\u0394=-0.40; stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":22,"from_block":1,"to_block":13,"decision":"move","reasoning":"Collective rule: social\u0394=0.80, personal\u0394=0.40; move.","from_utility":0.6,"to_utility":1.0},{"step":23,"from_block":7,"to_block":2,"decision":"move","reasoning":"Collective rule: social\u0394=1.20, personal\u0394=-0.20; move.","from_utility":0.6000000000000001,"to_utility":0.4},{"step":24,"from_block":13,"to_block":4,"decision":"stay","reasoning":"Collective rule: social\u0394=0.00, personal\u0394=0.00; stay.","from_utility":1.0,"to_utility":1.0},{"step":25,"from_block":3,"to_block":5,"decision":"move","reasoning":"Collective rule: social\u0394=0.80, personal\u0394=0.40; move.","from_utility":0.3999999999999999,"to_utility":0.8},{"step":26,"from_block":6,"to_block":3,"decision":"stay","reasoning":"Collective rule: social\u0394=-0.80, personal\u0394=-0.40; stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":27,"from_block":3,"to_block":6,"decision":"stay","reasoning":"Collective rule: social\u0394=0.00, personal\u0394=0.00; stay.","from_utility":0.6000000000000001,"to_utility":0.6000000000000001},{"step":28,"from_block":13,"to_block":12,"decision":"stay","reasoning":"Collective rule: social\u0394=-2.40, personal\u0394=-0.40; stay.","from_utility":1.0,"to_utility":0.6000000000000001},{"step":29,"from_block":10,"to_block":8,"decision":"stay","reasoning":"Collective rule: social\u0394=-1.60, personal\u0394=0.00; stay.","from_utility":0.8,"to_utility":0.8},{"step":30,"from_block":7,"to_block":7,"decision":"stay","reasoning":"Collective rule: social\u0394=-0.40, personal\u0394=-0.20; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":31,"from_block":15,"to_block":11,"decision":"stay","reasoning":"Collective rule: social\u0394=-2.00, personal\u0394=-0.20; stay.","from_utility":1.0,"to_utility":0.8},{"step":32,"from_block":0,"to_block":12,"decision":"move","reasoning":"Collective rule: social\u0394=0.40, personal\u0394=0.20; move.","from_utility":0.3999999999999999,"to_utility":0.6000000000000001},{"step":33,"from_block":8,"to_block":2,"decision":"stay","reasoning":"Collective rule: social\u0394=-0.80, personal\u0394=-0.40; stay.","from_utility":1.0,"to_utility":0.6},{"step":34,"from_block":6,"to_block":15,"decision":"stay","reasoning":"Collective rule: social\u0394=0.00, personal\u0394=0.00; stay.","from_utility":0.8,"to_utility":0.8},{"step":35,"from_block":3,"to_block":13,"decision":"move","reasoning":"Collective rule: social\u0394=0.40, personal\u0394=0.20; move.","from_utility":0.6000000000000001,"to_utility":0.8},{"step":36,"from_block":6,"to_block":9,"decision":"stay","reasoning":"Collective rule: social\u0394=0.00, personal\u0394=0.00; stay.","from_utility":0.8,"to_utility":0.8},{"step":37,"from_block":3,"to_block":12,"decision":"stay","reasoning":"Collective rule: social\u0394=-0.80, personal\u0394=-0.40; stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":38,"from_block":9,"to_block":6,"decision":"stay","reasoning":"Collective rule: social\u0394=-2.40, personal\u0394=-0.40; stay.","from_utility":1.0,"to_utility":0.6000000000000001},{"step":39,"from_block":12,"to_block":8,"decision":"move","reasoning":"Collective rule: social\u0394=0.40, personal\u0394=0.20; move.","from_utility":0.6000000000000001,"to_utility":0.8},{"step":40,"from_block":7,"to_block":0,"decision":"stay","reasoning":"Collective rule: social\u0394=-0.80, personal\u0394=-0.40; stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":41,"from_block":11,"to_block":7,"decision":"stay","reasoning":"Collective rule: social\u0394=-2.40, personal\u0394=-0.40; stay.","from_utility":1.0,"to_utility":0.6000000000000001},{"step":42,"from_block":4,"to_block":8,"decision":"stay","reasoning":"Collective rule: social\u0394=-2.00, personal\u0394=-0.20; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":43,"from_block":8,"to_block":7,"decision":"stay","reasoning":"Collective rule: social\u0394=-0.40, personal\u0394=-0.20; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":44,"from_block":5,"to_block":8,"decision":"stay","reasoning":"Collective rule: social\u0394=-0.40, personal\u0394=-0.20; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":45,"from_block":15,"to_block":9,"decision":"stay","reasoning":"Collective rule: social\u0394=-2.00, personal\u0394=-0.20; stay.","from_utility":1.0,"to_utility":0.8},{"step":46,"from_block":10,"to_block":14,"decision":"move","reasoning":"Collective rule: social\u0394=0.40, personal\u0394=0.20; move.","from_utility":0.8,"to_utility":1.0},{"step":47,"from_block":15,"to_block":9,"decision":"stay","reasoning":"Collective rule: social\u0394=-2.00, personal\u0394=-0.20; stay.","from_utility":1.0,"to_utility":0.8},{"step":48,"from_block":3,"to_block":5,"decision":"stay","reasoning":"Collective rule: social\u0394=-0.40, personal\u0394=-0.20; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":49,"from_block":15,"to_block":4,"decision":"stay","reasoning":"Collective rule: social\u0394=0.00, personal\u0394=0.00; stay.","from_utility":1.0,"to_utility":1.0},{"step":50,"from_block":11,"to_block":7,"decision":"stay","reasoning":"Collective rule: social\u0394=-2.40, personal\u0394=-0.40; stay.","from_utility":1.0,"to_utility":0.6000000000000001},{"step":51,"from_block":6,"to_block":8,"decision":"stay","reasoning":"Collective rule: social\u0394=-0.40, personal\u0394=-0.20; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":52,"from_block":13,"to_block":10,"decision":"move","reasoning":"Collective rule: social\u0394=1.60, personal\u0394=0.00; move.","from_utility":0.8,"to_utility":0.8},{"step":53,"from_block":13,"to_block":10,"decision":"stay","reasoning":"Collective rule: social\u0394=0.00, personal\u0394=0.00; stay.","from_utility":1.0,"to_utility":1.0},{"step":54,"from_block":15,"to_block":8,"decision":"stay","reasoning":"Collective rule: social\u0394=-2.40, personal\u0394=-0.40; stay.","from_utility":1.0,"to_utility":0.6000000000000001},{"step":55,"from_block":5,"to_block":1,"decision":"move","reasoning":"Collective rule: social\u0394=1.20, personal\u0394=-0.20; move.","from_utility":0.8,"to_utility":0.6},{"step":56,"from_block":9,"to_block":2,"decision":"stay","reasoning":"Collective rule: social\u0394=-0.80, personal\u0394=-0.40; stay.","from_utility":1.0,"to_utility":0.6},{"step":57,"from_block":0,"to_block":4,"decision":"move","reasoning":"Collective rule: social\u0394=2.40, personal\u0394=0.40; move.","from_utility":0.6000000000000001,"to_utility":1.0},{"step":58,"from_block":0,"to_block":15,"decision":"stay","reasoning":"Collective rule: social\u0394=0.00, personal\u0394=0.00; stay.","from_utility":0.8,"to_utility":0.8},{"step":59,"from_block":8,"to_block":1,"decision":"move","reasoning":"Collective rule: social\u0394=1.60, personal\u0394=0.00; move.","from_utility":0.8,"to_utility":0.8}]},{"name":"mem3_moving_cost","prompt_style":"moving_cost","memory_window":3,"initial_occupied":[9,2,1,9,4,3,5,10,6,6,4,2,8,3,4,4],"metrics":{"move_ratio":0.1833,"utility_gain":2.16,"initial_global_utility":3.96,"final_global_utility":6.12},"decision_log":[{"step":0,"from_block":4,"to_block":4,"decision":"move","reasoning":"Moving-cost rule: gain 0.20 must exceed cost 0.18; move.","from_utility":0.8,"to_utility":1.0},{"step":1,"from_block":14,"to_block":6,"decision":"stay","reasoning":"Moving-cost rule: gain 0.00 must exceed cost 0.18; stay.","from_utility":0.8,"to_utility":0.8},{"step":2,"from_block":7,"to_block":15,"decision":"move","reasoning":"Moving-cost rule: gain 1.00 must exceed cost 0.19; move.","from_utility":0.0,"to_utility":1.0},{"step":3,"from_block":12,"to_block":5,"decision":"move","reasoning":"Moving-cost rule: gain 0.40 must exceed cost 0.19; move.","from_utility":0.3999999999999999,"to_utility":0.8},{"step":4,"from_block":4,"to_block":8,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.19; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":5,"from_block":9,"to_block":11,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.22; stay.","from_utility":0.8,"to_utility":0.6},{"step":6,"from_block":3,"to_block":6,"decision":"move","reasoning":"Moving-cost rule: gain 0.60 must exceed cost 0.23; move.","from_utility":0.19999999999999996,"to_utility":0.8},{"step":7,"from_block":9,"to_block":6,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.23; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":8,"from_block":12,"to_block":11,"decision":"stay","reasoning":"Moving-cost rule: gain -0.00 must exceed cost 0.23; stay.","from_utility":0.6000000000000001,"to_utility":0.6},{"step":9,"from_block":10,"to_block":8,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.23; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":10,"from_block":15,"to_block":2,"decision":"stay","reasoning":"Moving-cost rule: gain -0.60 must exceed cost 0.27; stay.","from_utility":1.0,"to_utility":0.4},{"step":11,"from_block":9,"to_block":9,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.24; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":12,"from_block":13,"to_block":2,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.27; stay.","from_utility":0.6,"to_utility":0.4},{"step":13,"from_block":7,"to_block":11,"decision":"move","reasoning":"Moving-cost rule: gain 0.40 must exceed cost 0.24; move.","from_utility":0.19999999999999996,"to_utility":0.6},{"step":14,"from_block":9,"to_block":13,"decision":"stay","reasoning":"Moving-cost rule: gain 0.00 must exceed cost 0.23; stay.","from_utility":0.8,"to_utility":0.8},{"step":15,"from_block":8,"to_block":1,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.20; stay.","from_utility":0.8,"to_utility":0.6},{"step":16,"from_block":0,"to_block":13,"decision":"move","reasoning":"Moving-cost rule: gain 0.60 must exceed cost 0.20; move.","from_utility":0.19999999999999996,"to_utility":0.8},{"step":17,"from_block":6,"to_block":11,"decision":"stay","reasoning":"Moving-cost rule: gain 0.00 must exceed cost 0.20; stay.","from_utility":0.8,"to_utility":0.8},{"step":18,"from_block":7,"to_block":5,"decision":"move","reasoning":"Moving-cost rule: gain 0.60 must exceed cost 0.20; move.","from_utility":0.3999999999999999,"to_utility":1.0},{"step":19,"from_block":12,"to_block":15,"decision":"move","reasoning":"Moving-cost rule: gain 0.20 must exceed cost 0.19; move.","from_utility":0.6000000000000001,"to_utility":0.8},{"step":20,"from_block":4,"to_block":8,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.19; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":21,"from_block":13,"to_block":7,"decision":"stay","reasoning":"Moving-cost rule: gain -0.40 must exceed cost 0.22; stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":22,"from_block":1,"to_block":12,"decision":"stay","reasoning":"Moving-cost rule: gain 0.20 must exceed cost 0.26; stay.","from_utility":0.4,"to_utility":0.6000000000000001},{"step":23,"from_block":7,"to_block":2,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.30; stay.","from_utility":0.6000000000000001,"to_utility":0.4},{"step":24,"from_block":14,"to_block":4,"decision":"stay","reasoning":"Moving-cost rule: gain 0.20 must exceed cost 0.27; stay.","from_utility":0.8,"to_utility":1.0},{"step":25,"from_block":3,"to_block":5,"decision":"move","reasoning":"Moving-cost rule: gain 0.40 must exceed cost 0.24; move.","from_utility":0.3999999999999999,"to_utility":0.8},{"step":26,"from_block":6,"to_block":2,"decision":"stay","reasoning":"Moving-cost rule: gain -0.40 must exceed cost 0.20; stay.","from_utility":0.8,"to_utility":0.4},{"step":27,"from_block":3,"to_block":5,"decision":"stay","reasoning":"Moving-cost rule: gain 0.00 must exceed cost 0.20; stay.","from_utility":0.6000000000000001,"to_utility":0.6000000000000001},{"step":28,"from_block":13,"to_block":12,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.23; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":29,"from_block":9,"to_block":8,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.27; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":30,"from_block":7,"to_block":7,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.30; stay.","from_utility":0.6000000000000001,"to_utility":0.3999999999999999},{"step":31,"from_block":15,"to_block":11,"decision":"stay","reasoning":"Moving-cost rule: gain 0.00 must exceed cost 0.30; stay.","from_utility":0.8,"to_utility":0.8},{"step":32,"from_block":0,"to_block":12,"decision":"stay","reasoning":"Moving-cost rule: gain 0.20 must exceed cost 0.27; stay.","from_utility":0.3999999999999999,"to_utility":0.6000000000000001},{"step":33,"from_block":8,"to_block":2,"decision":"stay","reasoning":"Moving-cost rule: gain -0.40 must exceed cost 0.27; stay.","from_utility":0.8,"to_utility":0.4},{"step":34,"from_block":6,"to_block":14,"decision":"stay","reasoning":"Moving-cost rule: gain 0.20 must exceed cost 0.24; stay.","from_utility":0.8,"to_utility":1.0},{"step":35,"from_block":3,"to_block":13,"decision":"move","reasoning":"Moving-cost rule: gain 0.40 must exceed cost 0.24; move.","from_utility":0.6000000000000001,"to_utility":1.0},{"step":36,"from_block":6,"to_block":9,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.20; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":37,"from_block":3,"to_block":12,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.23; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":38,"from_block":9,"to_block":6,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.26; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":39,"from_block":12,"to_block":8,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.30; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":40,"from_block":7,"to_block":0,"decision":"stay","reasoning":"Moving-cost rule: gain -0.40 must exceed cost 0.30; stay.","from_utility":0.6000000000000001,"to_utility":0.19999999999999996},{"step":41,"from_block":10,"to_block":7,"decision":"stay","reasoning":"Moving-cost rule: gain -0.40 must exceed cost 0.30; stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":42,"from_block":4,"to_block":9,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.30; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":43,"from_block":8,"to_block":7,"decision":"stay","reasoning":"Moving-cost rule: gain -0.40 must exceed cost 0.30; stay.","from_utility":0.8,"to_utility":0.3999999999999999},{"step":44,"from_block":5,"to_block":8,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.30; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":45,"from_block":15,"to_block":10,"decision":"stay","reasoning":"Moving-cost rule: gain 0.20 must exceed cost 0.30; stay.","from_utility":0.8,"to_utility":1.0},{"step":46,"from_block":9,"to_block":14,"decision":"stay","reasoning":"Moving-cost rule: gain 0.20 must exceed cost 0.27; stay.","from_utility":0.8,"to_utility":1.0},{"step":47,"from_block":15,"to_block":9,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.24; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":48,"from_block":3,"to_block":5,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.24; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":49,"from_block":15,"to_block":4,"decision":"stay","reasoning":"Moving-cost rule: gain 0.20 must exceed cost 0.27; stay.","from_utility":0.8,"to_utility":1.0},{"step":50,"from_block":11,"to_block":7,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.27; stay.","from_utility":0.6,"to_utility":0.3999999999999999},{"step":51,"from_block":6,"to_block":8,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.27; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":52,"from_block":13,"to_block":10,"decision":"stay","reasoning":"Moving-cost rule: gain 0.00 must exceed cost 0.27; stay.","from_utility":1.0,"to_utility":1.0},{"step":53,"from_block":13,"to_block":10,"decision":"stay","reasoning":"Moving-cost rule: gain 0.00 must exceed cost 0.27; stay.","from_utility":1.0,"to_utility":1.0},{"step":54,"from_block":15,"to_block":8,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.24; stay.","from_utility":0.8,"to_utility":0.6000000000000001},{"step":55,"from_block":5,"to_block":1,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.24; stay.","from_utility":0.8,"to_utility":0.6},{"step":56,"from_block":8,"to_block":2,"decision":"stay","reasoning":"Moving-cost rule: gain -0.40 must exceed cost 0.24; stay.","from_utility":0.8,"to_utility":0.4},{"step":57,"from_block":0,"to_block":4,"decision":"move","reasoning":"Moving-cost rule: gain 0.60 must exceed cost 0.24; move.","from_utility":0.3999999999999999,"to_utility":1.0},{"step":58,"from_block":0,"to_block":15,"decision":"stay","reasoning":"Moving-cost rule: gain 0.00 must exceed cost 0.20; stay.","from_utility":0.6000000000000001,"to_utility":0.6000000000000001},{"step":59,"from_block":8,"to_block":1,"decision":"stay","reasoning":"Moving-cost rule: gain -0.20 must exceed cost 0.23; stay.","from_utility":0.8,"to_utility":0.6}]}]};
-  </script>
-<script>
-    const Q = 16, H = 10, ROWS = 4, COLS = 4;
-    let DATA = null;
-    let occupied = [];
-    let idx = -1;
-    let timer = null;
-    let playing = false;
-
-    const gridEl = document.getElementById("grid");
-    const logEl = document.getElementById("log");
-    const variantEl = document.getElementById("variant");
-    const speedEl = document.getElementById("speed");
-
-    function currentVariant() {
-      return DATA.variants[Number(variantEl.value)];
+    const PLACES = [
+      { id: "homeA", name: "Isabella Home", x: 12, y: 18, w: 18, h: 14 },
+      { id: "homeB", name: "Maria Home", x: 36, y: 16, w: 18, h: 14 },
+      { id: "park", name: "Park", x: 62, y: 14, w: 20, h: 16 },
+      { id: "school", name: "School", x: 86, y: 16, w: 18, h: 14 },
+      { id: "store", name: "Store", x: 10, y: 42, w: 18, h: 14 },
+      { id: "cafe", name: "Hobbs Cafe", x: 36, y: 44, w: 22, h: 16 },
+      { id: "library", name: "Library", x: 66, y: 44, w: 18, h: 14 },
+      { id: "office", name: "Office", x: 88, y: 46, w: 18, h: 14 },
+      { id: "plaza", name: "Plaza", x: 48, y: 72, w: 22, h: 14 },
+    ];
+    const AGENTS = [
+      { id: "isabella", name: "Isabella", color: "#3dcf8e", place: "cafe", memories: ["Opens Hobbs Cafe each morning", "Wants to host a Valentine party", "Saw Maria studying hard"], reflection: "A cafe party could bring neighbors together if invitations start early.", plan: "08:00 prepare cafe · 15:00 invite friends · 19:00 host gathering" },
+      { id: "maria", name: "Maria", color: "#6cb6ff", place: "library", memories: ["Has a chemistry exam soon", "Often studies at the library", "Likes quiet mornings"], reflection: "I should protect study time, but a short cafe visit after review is fine.", plan: "09:00 study chemistry · 16:00 short break · 20:00 review notes" },
+      { id: "klaus", name: "Klaus", color: "#f0b429", place: "office", memories: ["Works nearby", "Curious about town events", "Talked to Isabella yesterday"], reflection: "Social events are useful for meeting neighbors after work.", plan: "09:00 office work · 17:00 walk to cafe · 19:00 join gathering" },
+      { id: "john", name: "John", color: "#ff8fab", place: "store", memories: ["Runs errands at the store", "Heard there may be a party", "Lives near the plaza"], reflection: "If many people go to Hobbs Cafe, I should stop by too.", plan: "10:00 store shift · 18:00 plaza walk · 19:30 cafe" },
+      { id: "mei", name: "Mei", color: "#c79bff", place: "school", memories: ["Student at school", "Friends with Maria", "Sees flyers around town"], reflection: "Studying with Maria then attending the cafe sounds balanced.", plan: "08:30 classes · 15:30 library · 19:00 cafe party" },
+      { id: "sam", name: "Sam", color: "#7fd0ff", place: "park", memories: ["Walks in the park", "Loves casual chats", "Noticed cafe decorations"], reflection: "A party invitation spreading through conversation feels natural.", plan: "09:00 park walk · 14:00 store · 19:00 cafe" },
+    ];
+    const SCRIPT = [
+      { t: "08:00", who: "isabella", to: "cafe", act: "prepare pastries", talk: null, mem: "Observation: Isabella sets out pastries at Hobbs Cafe.", ref: "Reflection: Morning prep is routine but important for tonight.", plan: "Act: Stay at cafe and prepare for invitations." },
+      { t: "09:00", who: "maria", to: "library", act: "study chemistry", talk: null, mem: "Observation: Maria studies chemistry in the library.", ref: "Reflection: Exam focus comes first today.", plan: "Act: Continue studying until afternoon." },
+      { t: "10:00", who: "klaus", to: "office", act: "work", talk: null, mem: "Observation: Klaus arrives at the office.", ref: "Reflection: Work now, socialize later.", plan: "Act: Finish tasks before evening." },
+      { t: "12:00", who: "isabella", to: "cafe", act: "invite Klaus", talk: "klaus", mem: "Observation: Isabella invites Klaus to a Valentine party at Hobbs Cafe.", ref: "Reflection: Invitations should start with nearby acquaintances.", plan: "Act: Ask Klaus, then later Maria." },
+      { t: "12:05", who: "klaus", to: "cafe", act: "accept invite", talk: "isabella", mem: "Observation: Klaus accepts Isabella's party invitation.", ref: "Reflection: Attending after work supports community ties.", plan: "Act: Update evening plan to visit cafe." },
+      { t: "15:00", who: "isabella", to: "library", act: "invite Maria", talk: "maria", mem: "Observation: Isabella finds Maria and invites her after exam prep.", ref: "Reflection: Respect Maria's study schedule while inviting.", plan: "Act: Soft invite now, confirm later." },
+      { t: "15:10", who: "maria", to: "library", act: "tentative yes", talk: "isabella", mem: "Observation: Maria says she may come after reviewing notes.", ref: "Reflection: A short social break can follow focused study.", plan: "Act: Keep study block, then decide at 18:30." },
+      { t: "16:00", who: "mei", to: "library", act: "meet Maria", talk: "maria", mem: "Observation: Mei hears about the cafe party from Maria.", ref: "Reflection: Information spreads through friend networks.", plan: "Act: Tell Sam later and go together." },
+      { t: "17:00", who: "mei", to: "park", act: "tell Sam", talk: "sam", mem: "Observation: Mei tells Sam about the Valentine party.", ref: "Reflection: Park conversations help invitations diffuse.", plan: "Act: Agree to meet at cafe around 19:00." },
+      { t: "17:10", who: "sam", to: "park", act: "excited yes", talk: "mei", mem: "Observation: Sam agrees to attend Hobbs Cafe tonight.", ref: "Reflection: Emergent coordination without a central controller.", plan: "Act: Finish walk, then head to cafe." },
+      { t: "18:00", who: "john", to: "plaza", act: "hear rumor", talk: "klaus", mem: "Observation: John hears Klaus talking about the cafe party.", ref: "Reflection: I should not miss a town gathering.", plan: "Act: Close store duties and go to cafe." },
+      { t: "19:00", who: "isabella", to: "cafe", act: "host party", talk: null, mem: "Observation: Guests begin arriving at Hobbs Cafe.", ref: "Reflection: The invitation chain worked across the town.", plan: "Act: Host, greet, and keep the cafe welcoming." },
+      { t: "19:05", who: "klaus", to: "cafe", act: "arrive", talk: "isabella", mem: "Observation: Klaus arrives at the cafe party.", ref: "—", plan: "Act: Greet Isabella." },
+      { t: "19:08", who: "maria", to: "cafe", act: "arrive", talk: "mei", mem: "Observation: Maria arrives after studying.", ref: "—", plan: "Act: Join friends briefly." },
+      { t: "19:10", who: "mei", to: "cafe", act: "arrive", talk: "maria", mem: "Observation: Mei arrives with Maria.", ref: "—", plan: "Act: Celebrate together." },
+      { t: "19:12", who: "sam", to: "cafe", act: "arrive", talk: "john", mem: "Observation: Sam arrives at Hobbs Cafe.", ref: "—", plan: "Act: Mingle." },
+      { t: "19:15", who: "john", to: "cafe", act: "arrive", talk: "sam", mem: "Observation: John arrives; most invitees showed up.", ref: "Reflection: Social information diffusion produced collective action.", plan: "Act: Stay for the gathering." },
+    ];
+    const map = document.getElementById("map");
+    const state = { agents: AGENTS.map(a => ({...a, memories:[...a.memories]})), i: -1, timer: null, selected: "isabella" };
+    function placeCenter(id) { const p = PLACES.find(x => x.id === id); return { x: p.x + p.w/2, y: p.y + p.h/2 }; }
+    function buildMap() {
+      map.innerHTML = "";
+      PLACES.forEach(p => { const el = document.createElement("div"); el.className = "place"; el.style.left=p.x+"%"; el.style.top=p.y+"%"; el.style.width=p.w+"%"; el.style.height=p.h+"%"; el.textContent=p.name; map.appendChild(el); });
+      state.agents.forEach(a => { const c=placeCenter(a.place); const el=document.createElement("div"); el.className="agent"+(a.id===state.selected?" selected":""); el.id="ag-"+a.id; el.style.left=c.x+"%"; el.style.top=c.y+"%"; el.style.background=a.color; el.title=a.name; el.textContent=a.name[0]; el.onclick=()=>selectAgent(a.id); map.appendChild(el); });
     }
-
-    function triangleUtility(rho) {
-      return rho <= 0.5 ? 2 * rho : 2 * (1 - rho);
+    function selectAgent(id) {
+      state.selected=id; const a=state.agents.find(x=>x.id===id);
+      document.getElementById("sel").textContent=a.name;
+      document.getElementById("mem").textContent=a.memories.map((m,i)=>`${i+1}. ${m}`).join(" · ");
+      document.getElementById("ref").textContent=a.reflection;
+      document.getElementById("plan").textContent=a.plan;
+      document.querySelectorAll(".agent").forEach(el=>el.classList.toggle("selected", el.id==="ag-"+id));
     }
-
-    function globalUtility(occ) {
-      let s = 0;
-      for (const n of occ) {
-        const rho = n / H;
-        s += rho * triangleUtility(rho);
-      }
-      return s;
+    function log(msg){ const box=document.getElementById("log"); const row=document.createElement("div"); row.innerHTML=msg; box.prepend(row); }
+    function showBubble(agentId, text){ const ag=document.getElementById("ag-"+agentId); if(!ag) return; const b=document.createElement("div"); b.className="bubble"; b.textContent=text; b.style.left=ag.style.left; b.style.top=ag.style.top; map.appendChild(b); setTimeout(()=>b.remove(),2400); }
+    function moveAgent(id, placeId){ const a=state.agents.find(x=>x.id===id); a.place=placeId; const c=placeCenter(placeId); const el=document.getElementById("ag-"+id); el.style.left=c.x+"%"; el.style.top=c.y+"%"; }
+    function applyStep(ev){
+      document.getElementById("time").textContent=ev.t; document.getElementById("stepn").textContent=String(state.i+1); document.getElementById("mode").textContent=ev.act;
+      moveAgent(ev.who, ev.to); const who=state.agents.find(a=>a.id===ev.who);
+      who.memories=[ev.mem.replace(/^Observation:\s*/,""), ...who.memories].slice(0,5);
+      if(ev.ref && ev.ref!=="—") who.reflection=ev.ref.replace(/^Reflection:\s*/,"");
+      if(ev.plan) who.plan=ev.plan.replace(/^Act:\s*/,"");
+      document.querySelectorAll(".agent").forEach(el=>el.classList.remove("talk"));
+      if(ev.talk){ document.getElementById("ag-"+ev.who)?.classList.add("talk"); document.getElementById("ag-"+ev.talk)?.classList.add("talk"); }
+      showBubble(ev.who, ev.act); selectAgent(ev.who);
+      document.getElementById("mem").textContent=ev.mem; document.getElementById("ref").textContent=ev.ref; document.getElementById("plan").textContent=ev.plan;
+      log(`<strong>${ev.t}</strong> · ${who.name}: ${ev.act}`);
     }
-
-    function renderGrid(highlight = null) {
-      gridEl.innerHTML = "";
-      for (let i = 0; i < Q; i++) {
-        const cell = document.createElement("div");
-        cell.className = "cell";
-        if (highlight?.from === i) cell.classList.add("active-from");
-        if (highlight?.to === i) cell.classList.add("active-to");
-        const n = occupied[i];
-        cell.innerHTML = `<div class="meta">B${i}</div><div class="count">${n}/${H}</div>`;
-        const dots = document.createElement("div");
-        dots.className = "dots";
-        for (let k = 0; k < n; k++) {
-          const d = document.createElement("div");
-          d.className = "dot" + (highlight?.moving === i && k === n - 1 ? " moving" : "");
-          dots.appendChild(d);
-        }
-        cell.appendChild(dots);
-        gridEl.appendChild(cell);
-      }
-    }
-
-    function renderLog(v) {
-      logEl.innerHTML = "";
-      v.decision_log.forEach((r, i) => {
-        const item = document.createElement("div");
-        item.className = "log-item" + (i === idx ? " current" : "");
-        item.id = "log-" + i;
-        item.innerHTML = `<span class="tag ${r.decision}">${r.decision.toUpperCase()}</span>` +
-          `<strong>step ${r.step}</strong> · B${r.from_block} → B${r.to_block}<br>` +
-          `<span style="color:var(--muted)">${r.reasoning}</span>`;
-        logEl.appendChild(item);
-      });
-      const cur = document.getElementById("log-" + idx);
-      if (cur) cur.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    }
-
-    function updateHud(v, rec) {
-      document.getElementById("stepVal").textContent = idx < 0 ? "0" : String(idx + 1);
-      document.getElementById("decVal").textContent = rec ? rec.decision : "—";
-      document.getElementById("moveVal").textContent = (v.metrics.move_ratio * 100).toFixed(1) + "%";
-      document.getElementById("utilVal").textContent = (v.metrics.utility_gain >= 0 ? "+" : "") + v.metrics.utility_gain.toFixed(2);
-      document.getElementById("reason").textContent = rec
-        ? `B${rec.from_block} → B${rec.to_block} · Δu=${(rec.to_utility - rec.from_utility).toFixed(2)} · ${rec.reasoning}`
-        : "点击播放，逐步观看智能体决策。";
-      const pct = ((idx + 1) / v.decision_log.length) * 100;
-      document.getElementById("bar").style.width = Math.max(0, pct) + "%";
-    }
-
-    function reset() {
-      stop();
-      const v = currentVariant();
-      occupied = v.initial_occupied.slice();
-      idx = -1;
-      renderGrid();
-      renderLog(v);
-      updateHud(v, null);
-    }
-
-    function stepOnce() {
-      const v = currentVariant();
-      if (idx >= v.decision_log.length - 1) {
-        stop();
-        return;
-      }
-      idx += 1;
-      const rec = v.decision_log[idx];
-      const highlight = { from: rec.from_block, to: rec.to_block, moving: null };
-      if (rec.decision === "move") {
-        occupied[rec.from_block] -= 1;
-        occupied[rec.to_block] += 1;
-        highlight.moving = rec.to_block;
-      }
-      renderGrid(highlight);
-      renderLog(v);
-      updateHud(v, rec);
-    }
-
-    function play() {
-      if (playing) return;
-      const v = currentVariant();
-      if (idx >= v.decision_log.length - 1) reset();
-      playing = true;
-      timer = setInterval(stepOnce, Number(speedEl.value));
-    }
-
-    function stop() {
-      playing = false;
-      if (timer) clearInterval(timer);
-      timer = null;
-    }
-
-    async function boot() {
-      if (window.__SIM_DATA__) {
-        DATA = window.__SIM_DATA__;
-      } else {
-        const res = await fetch("./data.json");
-        DATA = await res.json();
-      }
-      variantEl.innerHTML = DATA.variants.map((v, i) =>
-        `<option value="${i}">${v.prompt_style} (mem=${v.memory_window})</option>`
-      ).join("");
-      // default collective if present
-      const prefer = DATA.variants.findIndex(v => v.prompt_style === "collective");
-      if (prefer >= 0) variantEl.value = String(prefer);
-      document.getElementById("play").onclick = play;
-      document.getElementById("pause").onclick = stop;
-      document.getElementById("reset").onclick = reset;
-      variantEl.onchange = reset;
-      speedEl.onchange = () => { if (playing) { stop(); play(); } };
-      reset();
-    }
-
-    boot();
+    function stepOnce(){ if(state.i>=SCRIPT.length-1){ pause(); return; } state.i+=1; applyStep(SCRIPT[state.i]); }
+    function play(){ if(state.timer) return; if(state.i>=SCRIPT.length-1) reset(false); state.timer=setInterval(stepOnce, Number(document.getElementById("speed").value)); }
+    function pause(){ if(state.timer) clearInterval(state.timer); state.timer=null; }
+    function reset(clearLog=true){ pause(); state.i=-1; state.agents=AGENTS.map(a=>({...a, memories:[...a.memories]})); buildMap(); selectAgent("isabella"); document.getElementById("time").textContent="08:00"; document.getElementById("stepn").textContent="0"; document.getElementById("mode").textContent="idle"; if(clearLog) document.getElementById("log").innerHTML=""; document.getElementById("mem").textContent="点击播放，观看邀请信息在小镇中扩散。"; document.getElementById("ref").textContent="—"; document.getElementById("plan").textContent="—"; }
+    document.getElementById("play").onclick=play; document.getElementById("pause").onclick=pause; document.getElementById("step").onclick=()=>{pause(); stepOnce();}; document.getElementById("reset").onclick=()=>reset(true); document.getElementById("speed").onchange=()=>{ if(state.timer){ pause(); play(); } };
+    buildMap(); selectAgent("isabella");
   </script>
 </body>
-<!-- pages-deploy -->
 </html>
