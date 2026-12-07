@@ -38,6 +38,15 @@ python3 build_video.py
 - `option_b/` — source code, data, figures  
 - `README.txt` — run instructions  
 
-## Live demo (GitHub Pages)
+## Live character animation (GitHub Pages)
 
-If Pages is enabled: https://zqiushi69-spec.github.io/AIE1901-Final-Project/
+Interactive hall with walking/speaking cartoon delegates:  
+https://zqiushi69-spec.github.io/AIE1901-Final-Project/
+
+Locally:
+
+```bash
+cd sim-animation
+python3 -m http.server 8765
+# open http://127.0.0.1:8765/
+```

@@ -34,30 +34,30 @@ SCENES = [
             "Five agenda rounds end in a joint-council vote",
         ],
     }),
-    ("03_design", 14, "figure", {
-        "title": "2. System design",
-        "image": "architecture.png",
-        "caption": "Profiles → agenda → language choice → LLM JSON turn → metrics",
+    ("03_design", 12, "figure", {
+        "title": "2. Animated conference hall",
+        "image": "anim-live-shot.png",
+        "caption": "Ten cartoon delegates walk, seat, and speak with language bubbles",
     }),
-    ("04_compare", 14, "figure", {
-        "title": "3. Experiment variants",
+    ("04_cast", 11, "figure", {
+        "title": "3. Character cast",
+        "image": "summit-cast-sheet.jpg",
+        "caption": "5 men + 5 women from China, Korea, Japan, UK, and USA",
+    }),
+    ("05_compare", 12, "figure", {
+        "title": "4. Experiment variants",
         "image": "compare_variants.png",
         "caption": "English-only vs multilingual vs facilitated; memory 0/3/10",
     }),
-    ("05_lang", 12, "figure", {
-        "title": "4. Language diversity in multilingual mode",
+    ("06_lang", 10, "figure", {
+        "title": "5. Language diversity",
         "image": "multilingual_mem3_languages.png",
         "caption": "Chinese, Korean, Japanese, and English all appear on the floor",
     }),
-    ("06_stance", 13, "figure", {
-        "title": "5. Stance trajectories",
+    ("07_stance", 11, "figure", {
+        "title": "6. Stance trajectories & votes",
         "image": "multilingual_mem3_stances.png",
         "caption": "Memory and dialogue shift stances toward cooperation",
-    }),
-    ("07_votes", 12, "figure", {
-        "title": "6. Closing votes",
-        "image": "multilingual_mem3_votes.png",
-        "caption": "Primary multilingual run: mostly yes / conditional, no hard nos",
     }),
     ("08_insights", 15, "bullets", {
         "title": "7. Insights",
@@ -90,35 +90,33 @@ NARRATION = {
         "They are multilingual and discuss five agenda topics before a closing vote."
     ),
     "03_design": (
-        "Architecturally, each agent has a persona, languages, cultural values, and a stance score. "
-        "Each round, the system chooses a speaking language, builds an L L M prompt with memory, "
-        "and requires structured JSON: an utterance, language used, stance update, and council vote."
+        "In the interactive animation, cartoon delegates walk into the hall, take seats, "
+        "gesture while speaking, and show multilingual speech bubbles in real time."
     ),
-    "04_compare": (
-        "We compare three language policies: English only, free multilingual exchange, "
-        "and facilitated mediation. We also ablate memory window sizes of zero, three, and ten. "
-        "Facilitation and longer memory increase consensus scores."
+    "04_cast": (
+        "Here is the character cast: one man and one woman from each of the five countries, "
+        "each with distinct colors, languages, and cultural personas."
     ),
-    "05_lang": (
+    "05_compare": (
+        "We compare English only, free multilingual exchange, and facilitated mediation, "
+        "plus memory windows of zero, three, and ten. Facilitation and longer memory raise consensus."
+    ),
+    "06_lang": (
         "In the multilingual setting, Chinese, Korean, Japanese, and English all appear. "
         "Forcing English collapses diversity to a single language."
     ),
-    "06_stance": (
+    "07_stance": (
         "Stance trajectories show how dialogue moves agents between nationalist and globalist poles. "
         "Shared memory softens extremes over successive rounds."
     ),
-    "07_votes": (
-        "In the primary multilingual run, closing votes concentrate on yes and conditional support "
-        "for a joint multilingual governance council."
-    ),
     "08_insights": (
-        "Main insight: language policy is not only communication convenience; "
-        "it changes measured social outcomes. Multilingual agency plus light facilitation "
+        "Main insight: animated agents make social dynamics visible, "
+        "and language policy changes measured outcomes. Multilingual agency plus facilitation "
         "improves consensus without erasing cultural voice."
     ),
     "09_end": (
         "Thank you for watching. The submission includes slides, video, README, "
-        "and runnable Option B code under the option_b folder."
+        "the live character animation, and runnable Option B code."
     ),
 }
 
