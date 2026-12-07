@@ -3,116 +3,85 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>SummitSim · Animated Multilingual Conference</title>
+<title>SummitSim · Walking Cultural Dialogue</title>
 <style>
   :root {
-    --bg0: #071526;
-    --bg1: #123552;
-    --ink: #f3f7fc;
-    --muted: #9eb6cf;
-    --accent: #5ec8ff;
-    --panel: rgba(14, 36, 58, .88);
-    --line: rgba(255,255,255,.10);
+    --bg0:#071526; --ink:#f3f7fc; --muted:#9eb6cf; --accent:#5ec8ff;
+    --panel:rgba(14,36,58,.9); --line:rgba(255,255,255,.1);
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    color: var(--ink);
-    font-family: "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; color:var(--ink);
+    font-family:"Segoe UI","PingFang SC","Noto Sans SC",sans-serif;
     background:
-      radial-gradient(900px 500px at 15% -10%, #1f5f8a 0%, transparent 55%),
-      radial-gradient(800px 480px at 90% 10%, #2a6b5a 0%, transparent 50%),
-      linear-gradient(180deg, var(--bg0), #0a1d31 60%, #071421);
+      radial-gradient(900px 500px at 12% -8%, #1f5f8a 0%, transparent 55%),
+      radial-gradient(700px 420px at 95% 8%, #2a6b5a 0%, transparent 50%),
+      linear-gradient(180deg,#071526,#0a1d31 62%,#071421);
   }
-  header {
-    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    padding: 16px 20px 8px; align-items: end;
-  }
-  h1 { margin: 0; font-size: 1.4rem; letter-spacing: .02em; }
-  .sub { color: var(--muted); font-size: .9rem; }
-  .layout {
-    display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px;
-    padding: 0 16px 18px;
-  }
-  @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 12px;
-    backdrop-filter: blur(8px);
-    box-shadow: 0 18px 40px rgba(0,0,0,.28);
-  }
-  canvas {
-    width: 100%; height: auto; display: block;
-    border-radius: 12px; background: #0b2136;
-  }
-  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
-  button, select {
-    border: 1px solid var(--line); border-radius: 10px;
-    background: #1b4668; color: var(--ink); padding: 8px 12px; cursor: pointer;
-  }
-  button.primary { background: linear-gradient(90deg, #57c4ff, #7af0c8); color: #062033; font-weight: 700; }
-  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
-  .metric { background: #102942; border-radius: 10px; padding: 8px; text-align: center; }
-  .metric .v { font-size: 1.15rem; font-weight: 700; color: var(--accent); }
-  .metric .l { font-size: .72rem; color: var(--muted); }
-  #feed { height: 520px; overflow: auto; }
-  .msg { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: .9rem; line-height: 1.4; }
-  .tag {
-    display: inline-block; font-size: .7rem; margin-right: 5px;
-    padding: 2px 7px; border-radius: 999px; background: #25557a; color: #d8ecff;
-  }
-  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: #12324c; border-radius: 999px; padding: 4px 9px; font-size: .75rem;
-  }
-  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px 6px;align-items:end}
+  h1{margin:0;font-size:1.35rem}
+  .sub{color:var(--muted);font-size:.9rem}
+  .layout{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;padding:0 16px 16px}
+  @media (max-width:1000px){.layout{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+  canvas{width:100%;height:auto;display:block;border-radius:12px;background:#0b2136}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+  button,select{border:1px solid var(--line);border-radius:10px;background:#1b4668;color:var(--ink);padding:8px 12px;cursor:pointer}
+  button.primary{background:linear-gradient(90deg,#57c4ff,#7af0c8);color:#062033;font-weight:700}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .metric{background:#102942;border-radius:10px;padding:8px;text-align:center}
+  .metric .v{font-size:1.1rem;font-weight:700;color:var(--accent)}
+  .metric .l{font-size:.72rem;color:var(--muted)}
+  #feed{height:540px;overflow:auto}
+  .msg{padding:9px 0;border-bottom:1px solid var(--line);font-size:.88rem;line-height:1.4}
+  .tag{display:inline-block;font-size:.68rem;margin-right:5px;padding:2px 7px;border-radius:999px;background:#25557a;color:#d8ecff}
+  .tag.value{background:#5a3d1e;color:#ffe2b0}
+  .tag.culture{background:#1e4a3a;color:#baf5d8}
+  .legend{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:#12324c;border-radius:999px;padding:4px 9px;font-size:.72rem}
+  .dot{width:10px;height:10px;border-radius:50%}
 </style>
 </head>
 <body>
 <header>
   <div>
-    <h1>SummitSim · 多语会议人物动画</h1>
-    <div class="sub">AIE1901 Option B · 10 delegates actively walking, greeting, and debating</div>
+    <h1>SummitSim · 走动交流 · 文化价值观碰撞</h1>
+    <div class="sub">人物自由走动、两两靠近交谈，对话体现各国文化与价值差异</div>
   </div>
-  <div class="sub">Characters move around the hall · speech bubbles · language switches</div>
+  <div class="sub">Walk · Approach · Pair dialogue · Value clash / bridge</div>
 </header>
 
 <div class="layout">
   <section class="card">
-    <canvas id="stage" width="1100" height="640"></canvas>
+    <canvas id="stage" width="1100" height="660"></canvas>
     <div class="controls">
       <button class="primary" id="play">▶ Play</button>
       <button id="reset">Reset</button>
-      <label class="sub">Policy
-        <select id="policy">
-          <option value="multilingual">Multilingual</option>
-          <option value="english_only">English-only</option>
-          <option value="facilitated">Facilitated</option>
+      <label class="sub">Mode
+        <select id="mode">
+          <option value="mingling">Mingling (walk & chat)</option>
+          <option value="debate">Formal debate</option>
+          <option value="mixed" selected>Mixed summit</option>
         </select>
       </label>
       <label class="sub">Speed
         <select id="speed">
-          <option value="0.8">Slow</option>
-          <option value="1.2" selected>Normal</option>
+          <option value="0.85">Slow</option>
+          <option value="1.25" selected>Normal</option>
           <option value="1.8">Fast</option>
         </select>
       </label>
     </div>
     <div class="metrics">
-      <div class="metric"><div class="v" id="mRound">1</div><div class="l">Agenda Round</div></div>
+      <div class="metric"><div class="v" id="mPairs">0</div><div class="l">Dialogues</div></div>
+      <div class="metric"><div class="v" id="mClash">0</div><div class="l">Value clashes</div></div>
+      <div class="metric"><div class="v" id="mBridge">0</div><div class="l">Bridges</div></div>
       <div class="metric"><div class="v" id="mLang">0</div><div class="l">Languages</div></div>
-      <div class="metric"><div class="v" id="mSpeak">—</div><div class="l">Now Speaking</div></div>
-      <div class="metric"><div class="v" id="mCons">0.00</div><div class="l">Consensus</div></div>
     </div>
     <div class="legend" id="legend"></div>
   </section>
-
   <section class="card">
-    <div class="sub" style="margin-bottom:8px">Live floor · 实时发言</div>
+    <div class="sub" style="margin-bottom:8px">文化交流日志 · Cultural dialogue log</div>
     <div id="feed"></div>
   </section>
 </div>
@@ -122,442 +91,520 @@ const canvas = document.getElementById('stage');
 const ctx = canvas.getContext('2d');
 const feed = document.getElementById('feed');
 
-const AGENDA = [
-  'Opening: global standards vs national AI control',
-  'Data sovereignty & cross-border research',
-  'Cultural values in AI alignment',
-  'Multilingual education & youth access',
-  'Closing vote: joint multilingual council',
-];
-
-const GREET = {
-  Chinese: '大家好，',
-  Korean: '안녕하세요, ',
-  Japanese: 'みなさん、',
-  English: 'Colleagues, ',
-  Spanish: 'Colegas, ',
-  French: 'Chers collègues, ',
+const ZONES = {
+  coffee: {x:160,y:480,w:220,h:120,label:'Coffee Corner'},
+  poster: {x:720,y:120,w:280,h:140,label:'Poster Wall'},
+  lounge: {x:120,y:140,w:220,h:130,label:'Lounge'},
+  table:  {x:380,y:240,w:340,h:200,label:'Round Table'},
+  aisle:  {x:430,y:470,w:260,h:110,label:'Aisle'},
 };
 
-const THEMES = [
-  'global standards can reduce race-to-the-bottom risks.',
-  'we need shared multilingual benchmarks with privacy trusts.',
-  'alignment should negotiate plural cultural values.',
-  'fund native-language tutors across our five countries.',
-  'I support a joint multilingual governance council.',
-];
-
 const AGENTS = [
-  {id:'CN_M', name:'Wei Chen', country:'China', gender:'M', color:'#e74c3c', hair:'#1a1a1a', langs:['Chinese','English','Japanese'], home:{x:120,y:520}},
-  {id:'CN_F', name:'Li Na', country:'China', gender:'F', color:'#c0392b', hair:'#2c1a12', langs:['Chinese','English','Korean'], home:{x:210,y:540}},
-  {id:'KR_M', name:'Min-jun Park', country:'Korea', gender:'M', color:'#3498db', hair:'#111111', langs:['Korean','English','Chinese'], home:{x:320,y:545}},
-  {id:'KR_F', name:'Soo-yeon Kim', country:'Korea', gender:'F', color:'#2980b9', hair:'#1d1210', langs:['Korean','English','Japanese'], home:{x:410,y:535}},
-  {id:'JP_M', name:'Hiro Tanaka', country:'Japan', gender:'M', color:'#9b59b6', hair:'#0f0f0f', langs:['Japanese','English','Chinese'], home:{x:520,y:545}},
-  {id:'JP_F', name:'Yuki Sato', country:'Japan', gender:'F', color:'#8e44ad', hair:'#24140f', langs:['Japanese','English','Korean'], home:{x:610,y:530}},
-  {id:'UK_M', name:'James Wilson', country:'UK', gender:'M', color:'#1abc9c', hair:'#6b4a2d', langs:['English','French','Chinese'], home:{x:720,y:540}},
-  {id:'UK_F', name:'Emily Brown', country:'UK', gender:'F', color:'#16a085', hair:'#8a5a2b', langs:['English','Spanish','Japanese'], home:{x:810,y:525}},
-  {id:'US_M', name:'Michael Johnson', country:'USA', gender:'M', color:'#f39c12', hair:'#3b2a18', langs:['English','Spanish','Chinese'], home:{x:900,y:535}},
-  {id:'US_F', name:'Sophia Martinez', country:'USA', gender:'F', color:'#d68910', hair:'#1a0f0c', langs:['English','Spanish','Korean'], home:{x:990,y:520}},
+  {id:'CN_M', name:'Wei Chen', country:'China', gender:'M', color:'#e74c3c', hair:'#1a1a1a',
+    langs:['Chinese','English','Japanese'],
+    values:['harmony','long-term planning','state capacity'],
+    style:'pragmatic consensus-seeker'},
+  {id:'CN_F', name:'Li Na', country:'China', gender:'F', color:'#c0392b', hair:'#2c1a12',
+    langs:['Chinese','English','Korean'],
+    values:['education','mutual respect','practical innovation'],
+    style:'precise bridge-builder'},
+  {id:'KR_M', name:'Min-jun Park', country:'Korea', gender:'M', color:'#3498db', hair:'#111',
+    langs:['Korean','English','Chinese'],
+    values:['speed','tech excellence','export competitiveness'],
+    style:'fast competitive founder'},
+  {id:'KR_F', name:'Soo-yeon Kim', country:'Korea', gender:'F', color:'#2980b9', hair:'#1d1210',
+    langs:['Korean','English','Japanese'],
+    values:['fairness','youth voice','cultural nuance'],
+    style:'rights-oriented ethicist'},
+  {id:'JP_M', name:'Hiro Tanaka', country:'Japan', gender:'M', color:'#9b59b6', hair:'#0f0f0f',
+    langs:['Japanese','English','Chinese'],
+    values:['quality','safety-first','consensus ritual'],
+    style:'cautious standards engineer'},
+  {id:'JP_F', name:'Yuki Sato', country:'Japan', gender:'F', color:'#8e44ad', hair:'#24140f',
+    langs:['Japanese','English','Korean'],
+    values:['inclusion','lifelong learning','politeness'],
+    style:'warm multilingual mediator'},
+  {id:'UK_M', name:'James Wilson', country:'UK', gender:'M', color:'#1abc9c', hair:'#6b4a2d',
+    langs:['English','French','Chinese'],
+    values:['rule of law','evidence-based policy','debate'],
+    style:'procedural science advisor'},
+  {id:'UK_F', name:'Emily Brown', country:'UK', gender:'F', color:'#16a085', hair:'#8a5a2b',
+    langs:['English','Spanish','Japanese'],
+    values:['transparency','privacy','public interest'],
+    style:'civil-society advocate'},
+  {id:'US_M', name:'Michael Johnson', country:'USA', gender:'M', color:'#f39c12', hair:'#3b2a18',
+    langs:['English','Spanish','Chinese'],
+    values:['innovation','competition','individual liberty'],
+    style:'market-oriented lobbyist'},
+  {id:'US_F', name:'Sophia Martinez', country:'USA', gender:'F', color:'#d68910', hair:'#1a0f0c',
+    langs:['English','Spanish','Korean'],
+    values:['diversity','accountability','open science'],
+    style:'diplomatic ethics lead'},
 ];
 
-// Seat positions around oval table
-const SEATS = [
-  {x:320,y:250}, {x:400,y:210}, {x:500,y:190}, {x:600,y:210}, {x:680,y:250},
-  {x:700,y:330}, {x:620,y:380}, {x:500,y:400}, {x:380,y:380}, {x:300,y:330},
+// Scripted cultural pairwise dialogues (A speaks, B replies)
+const DIALOGUES = [
+  {
+    a:'CN_M', b:'US_M', topic:'speed vs stability',
+    clash:true,
+    lines:[
+      {who:'a', lang:'Chinese', value:'harmony / long-term', text:'大家好。治理要稳中求进，先建共识再放开模型。'},
+      {who:'b', lang:'English', value:'innovation / liberty', text:'If we wait for perfect harmony, innovation stalls. Markets need room to ship.'},
+      {who:'a', lang:'English', value:'state capacity', text:'Capacity first: unsafe models create social cost that markets ignore.'},
+    ]
+  },
+  {
+    a:'JP_M', b:'KR_M', topic:'safety ritual vs speed',
+    clash:true,
+    lines:[
+      {who:'a', lang:'Japanese', value:'safety-first / quality', text:'安全基準を飛ばすと、後で高くつきます。'},
+      {who:'b', lang:'Korean', value:'speed / excellence', text:'맞아요, 하지만 너무 느리면 경쟁에서 뒤처져요. 빠른 실험도 필요해요.'},
+      {who:'a', lang:'English', value:'consensus ritual', text:'Then let us keep a short safety gate before every export release.'},
+    ]
+  },
+  {
+    a:'UK_F', b:'CN_F', topic:'privacy vs collective good',
+    clash:true,
+    lines:[
+      {who:'a', lang:'English', value:'privacy / transparency', text:'Cross-border training data needs explicit consent and audit trails.'},
+      {who:'b', lang:'Chinese', value:'mutual respect / education', text:'同意。但公共教育模型也需要大规模语料，隐私与公益要一起设计。'},
+      {who:'a', lang:'English', value:'public interest', text:'Agreed—privacy-preserving shared benchmarks could serve both.'},
+    ]
+  },
+  {
+    a:'US_F', b:'KR_F', topic:'open science vs cultural nuance',
+    clash:false,
+    lines:[
+      {who:'a', lang:'English', value:'open science / diversity', text:'Open eval suites should include Korean and Spanish youth scenarios.'},
+      {who:'b', lang:'Korean', value:'youth voice / nuance', text:'좋아요. 청소년 표현과 존댓말 문화도 평가에 넣어야 해요.'},
+      {who:'a', lang:'English', value:'accountability', text:'Let’s co-author a multicultural eval card for the council.'},
+    ]
+  },
+  {
+    a:'JP_F', b:'UK_M', topic:'politeness vs adversarial debate',
+    clash:true,
+    lines:[
+      {who:'a', lang:'Japanese', value:'politeness / inclusion', text:'強い反対より、段階的な合意形成の方が持続します。'},
+      {who:'b', lang:'English', value:'debate / rule of law', text:'But sharp debate surfaces hidden risks. Soft consensus can hide them.'},
+      {who:'a', lang:'English', value:'inclusion', text:'Then we can debate hard ideas with soft manners—both values stay.'},
+    ]
+  },
+  {
+    a:'CN_F', b:'JP_M', topic:'practical innovation vs quality gates',
+    clash:false,
+    lines:[
+      {who:'a', lang:'Chinese', value:'practical innovation', text:'我们可以做可复现的多语基准，先小后大。'},
+      {who:'b', lang:'Japanese', value:'quality / safety-first', text:'はい。再現性と安全ゲートを同じチェックリストに入れましょう。'},
+      {who:'a', lang:'English', value:'education', text:'Perfect—education pilots can use that checklist next month.'},
+    ]
+  },
+  {
+    a:'US_M', b:'UK_F', topic:'competition vs public interest',
+    clash:true,
+    lines:[
+      {who:'a', lang:'English', value:'competition / liberty', text:'Heavy disclosure rules slow startups and hand wins to incumbents.'},
+      {who:'b', lang:'English', value:'transparency / public interest', text:'Without disclosure, the public cannot contest harmful deployments.'},
+      {who:'a', lang:'English', value:'innovation', text:'Tiered disclosure by risk level—keep speed for low-risk tools.'},
+    ]
+  },
+  {
+    a:'KR_M', b:'US_F', topic:'export race vs accountability',
+    clash:true,
+    lines:[
+      {who:'a', lang:'Korean', value:'export competitiveness', text:'글로벌 시장은 기다려주지 않아요. 배포 속도가 생존이에요.'},
+      {who:'b', lang:'English', value:'accountability / diversity', text:'Speed without accountability exports harm with the product.'},
+      {who:'a', lang:'English', value:'tech excellence', text:'Then ship with a lightweight multilingual incident report template.'},
+    ]
+  },
+  {
+    a:'UK_M', b:'CN_M', topic:'evidence vs state planning',
+    clash:false,
+    lines:[
+      {who:'a', lang:'English', value:'evidence-based policy', text:'Any council protocol should publish evidence grades, not slogans.'},
+      {who:'b', lang:'Chinese', value:'long-term planning', text:'同意。长期规划也要有证据更新机制，每季度复盘。'},
+      {who:'a', lang:'English', value:'rule of law', text:'Excellent—sunset clauses keep plans honest.'},
+    ]
+  },
+  {
+    a:'JP_F', b:'KR_F', topic:'learning inclusion',
+    clash:false,
+    lines:[
+      {who:'a', lang:'Japanese', value:'lifelong learning', text:'母語の学習支援があると、若者の参加が広がります。'},
+      {who:'b', lang:'Korean', value:'fairness / youth voice', text:'맞아요. 한국어·일본어 튜터를 공동 펀딩하면 좋겠어요.'},
+      {who:'a', lang:'English', value:'inclusion', text:'I can mediate a five-country education pledge draft.'},
+    ]
+  },
 ];
 
 const state = {
-  playing: false,
-  t: 0,
-  round: 1,
-  speaker: -1,
-  phase: 'enter', // enter | debate | walk
-  langs: new Set(),
-  votes: {yes:0, conditional:0, no:0},
-  bubbles: [],
-  people: [],
-  lastSpeakAt: 0,
-  speakGap: 90,
+  playing:false, t:0, people:[], bubbles:[], pairs:0, clash:0, bridge:0,
+  langs:new Set(), busy:new Set(), queue:[], activeChat:null, nextWanderAt:0,
 };
 
-function initPeople() {
-  state.people = AGENTS.map((a, i) => ({
-    ...a,
-    x: a.home.x,
-    y: a.home.y,
-    tx: SEATS[i].x,
-    ty: SEATS[i].y,
-    seat: i,
-    walkPhase: Math.random() * Math.PI * 2,
-    arm: 0,
-    facing: 1,
-    emotion: 'idle',
-    bounce: 0,
-  }));
+function rnd(a,b){return a+Math.random()*(b-a)}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
+
+function zonePoint(name){
+  const z=ZONES[name];
+  return {x:rnd(z.x+20,z.x+z.w-20), y:rnd(z.y+20,z.y+z.h-20)};
 }
 
-function paintHall() {
-  // floor
-  const floor = ctx.createLinearGradient(0, 360, 0, 640);
-  floor.addColorStop(0, '#1a3f5f');
-  floor.addColorStop(1, '#0d2438');
-  ctx.fillStyle = floor;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  // back wall
-  ctx.fillStyle = '#0e2a44';
-  ctx.fillRect(0, 0, canvas.width, 300);
-  // window lights
-  for (let i = 0; i < 6; i++) {
-    ctx.fillStyle = `rgba(120,190,255,${0.08 + (i%2)*0.05})`;
-    ctx.fillRect(80 + i * 170, 40, 120, 160);
-  }
-  // banner
-  ctx.fillStyle = '#1f557a';
-  roundRect(180, 30, 740, 48, 12);
-  ctx.fill();
-  ctx.fillStyle = '#e8f5ff';
-  ctx.font = 'bold 22px Segoe UI';
-  ctx.fillText('Global AI Governance Summit · Multilingual Hall', 250, 62);
-
-  // carpet
-  ctx.fillStyle = 'rgba(80,140,180,.18)';
-  ctx.beginPath();
-  ctx.ellipse(500, 310, 290, 150, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // table
-  const tg = ctx.createRadialGradient(500, 300, 40, 500, 300, 230);
-  tg.addColorStop(0, '#3d6f93');
-  tg.addColorStop(1, '#234965');
-  ctx.fillStyle = tg;
-  ctx.beginPath();
-  ctx.ellipse(500, 305, 210, 105, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,.25)';
-  ctx.lineWidth = 3;
-  ctx.stroke();
-
-  // center plaque
-  ctx.fillStyle = '#0f2d45';
-  roundRect(430, 275, 140, 50, 10);
-  ctx.fill();
-  ctx.fillStyle = '#9ed7ff';
-  ctx.font = '12px Segoe UI';
-  ctx.fillText('Round ' + state.round, 470, 295);
-  ctx.fillStyle = '#dcefff';
-  ctx.font = '11px Segoe UI';
-  const title = AGENDA[state.round - 1];
-  ctx.fillText(title.slice(0, 22), 442, 313);
+function initPeople(){
+  const starts=['lounge','coffee','poster','aisle','table'];
+  state.people = AGENTS.map((a,i)=>{
+    const p = zonePoint(starts[i%starts.length]);
+    return {
+      ...a, x:p.x, y:p.y, tx:p.x, ty:p.y,
+      walkPhase:Math.random()*Math.PI*2,
+      moving:false, facing:1, mood:'idle',
+      partner:null, lineIdx:-1, chatUntil:0, cooldown:0,
+    };
+  });
+  state.queue = shuffle([...DIALOGUES.keys()]);
+  state.pairs=0; state.clash=0; state.bridge=0; state.langs=new Set();
+  state.busy=new Set(); state.bubbles=[]; state.activeChat=null; state.nextWanderAt=40;
 }
 
-function roundRect(x, y, w, h, r) {
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function findPerson(id){return state.people.find(p=>p.id===id)}
+
+function sharedLang(a,b,prefer){
+  const overlap=a.langs.filter(l=>b.langs.includes(l));
+  if(prefer && overlap.includes(prefer)) return prefer;
+  if(overlap.includes(a.langs[0])) return a.langs[0];
+  if(overlap.includes('English')) return 'English';
+  return overlap[0]||'English';
+}
+
+function roundRect(x,y,w,h,r){
   ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
   ctx.closePath();
 }
 
-function drawPerson(p, active) {
-  const bob = Math.sin(p.walkPhase) * (p.moving ? 3.5 : 1.2);
-  const x = p.x;
-  const y = p.y + bob;
-  const scale = 1;
+const FONT = '"Segoe UI","PingFang SC","Noto Sans SC","WenQuanYi Micro Hei","Droid Sans Fallback",sans-serif';
 
-  // shadow
-  ctx.fillStyle = 'rgba(0,0,0,.25)';
-  ctx.beginPath();
-  ctx.ellipse(x, p.y + 28, 18, 7, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // legs
-  const swing = p.moving ? Math.sin(p.walkPhase) * 10 : 0;
-  ctx.strokeStyle = '#1b2b3a';
-  ctx.lineWidth = 4;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(x - 4, y + 8);
-  ctx.lineTo(x - 4 - swing * 0.3, y + 26);
-  ctx.moveTo(x + 4, y + 8);
-  ctx.lineTo(x + 4 + swing * 0.3, y + 26);
-  ctx.stroke();
-
-  // body
-  ctx.fillStyle = p.color;
-  roundRect(x - 14, y - 18, 28, 30, 8);
-  ctx.fill();
-  if (active) {
-    ctx.strokeStyle = '#fff6a8';
-    ctx.lineWidth = 3;
-    ctx.stroke();
+function paintHall(){
+  // floor
+  ctx.fillStyle='#0d2438'; ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#12324c'; ctx.fillRect(0,0,canvas.width,280);
+  for(let i=0;i<6;i++){
+    ctx.fillStyle=`rgba(120,190,255,${0.07+(i%2)*0.04})`;
+    ctx.fillRect(70+i*170,35,120,150);
   }
+  ctx.fillStyle='#1f557a'; roundRect(160,24,780,46,12); ctx.fill();
+  ctx.fillStyle='#e8f5ff'; ctx.font=`bold 20px ${FONT}`;
+  ctx.fillText('Global AI Governance Summit · Walking Cultural Exchange', 190, 54);
 
-  // arms
-  const arm = p.moving ? Math.sin(p.walkPhase + Math.PI) * 12 : (active ? -18 : -4);
-  ctx.strokeStyle = p.color;
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.moveTo(x - 12, y - 10);
-  ctx.lineTo(x - 20, y - 2 + arm * 0.15);
-  ctx.moveTo(x + 12, y - 10);
-  ctx.lineTo(x + 22, y - 8 + (active ? -10 : arm * 0.1));
-  ctx.stroke();
+  // zones
+  for(const [k,z] of Object.entries(ZONES)){
+    ctx.fillStyle = k==='table' ? 'rgba(70,130,170,.22)' : 'rgba(255,255,255,.05)';
+    roundRect(z.x,z.y,z.w,z.h,16); ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.12)'; ctx.stroke();
+    ctx.fillStyle='#8fb4d4'; ctx.font=`12px ${FONT}`;
+    ctx.fillText(z.label, z.x+12, z.y+20);
+  }
+  // table oval
+  ctx.fillStyle='#2b5878';
+  ctx.beginPath(); ctx.ellipse(550,340,150,78,0,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.25)'; ctx.lineWidth=3; ctx.stroke();
+  ctx.fillStyle='#9ed7ff'; ctx.font=`12px ${FONT}`;
+  ctx.fillText('Council Table', 505, 345);
+}
 
-  // head
-  ctx.fillStyle = '#f2d0b0';
+function drawPerson(p){
+  const bob=Math.sin(p.walkPhase)*(p.moving?3.8:1.1);
+  const x=p.x, y=p.y+bob;
+  ctx.fillStyle='rgba(0,0,0,.28)';
+  ctx.beginPath(); ctx.ellipse(x,p.y+30,17,7,0,0,Math.PI*2); ctx.fill();
+  const swing=p.moving?Math.sin(p.walkPhase)*11:0;
+  ctx.strokeStyle='#1b2b3a'; ctx.lineWidth=4; ctx.lineCap='round';
   ctx.beginPath();
-  ctx.arc(x, y - 30, 13, 0, Math.PI * 2);
-  ctx.fill();
-
-  // hair
-  ctx.fillStyle = p.hair;
+  ctx.moveTo(x-4,y+10); ctx.lineTo(x-4-swing*.35,y+28);
+  ctx.moveTo(x+4,y+10); ctx.lineTo(x+4+swing*.35,y+28); ctx.stroke();
+  const talking=p.mood==='talk';
+  ctx.fillStyle=p.color;
+  roundRect(x-14,y-18,28,30,8); ctx.fill();
+  if(talking){ctx.strokeStyle='#fff2a0'; ctx.lineWidth=3; ctx.stroke()}
+  const arm=p.moving?Math.sin(p.walkPhase+Math.PI)*12:(talking?-16:-3);
+  ctx.strokeStyle=p.color; ctx.lineWidth=4;
   ctx.beginPath();
-  if (p.gender === 'F') {
-    ctx.ellipse(x, y - 34, 14, 10, 0, Math.PI, Math.PI * 2);
-    ctx.fill();
-    ctx.fillRect(x - 14, y - 34, 5, 18);
-    ctx.fillRect(x + 9, y - 34, 5, 18);
+  ctx.moveTo(x-12,y-10); ctx.lineTo(x-20,y-2+arm*.2);
+  ctx.moveTo(x+12,y-10); ctx.lineTo(x+22,y+(talking?-12:arm*.15)); ctx.stroke();
+  ctx.fillStyle='#f2d0b0'; ctx.beginPath(); ctx.arc(x,y-30,13,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=p.hair;
+  if(p.gender==='F'){
+    ctx.beginPath(); ctx.ellipse(x,y-34,14,10,0,Math.PI,Math.PI*2); ctx.fill();
+    ctx.fillRect(x-14,y-34,5,18); ctx.fillRect(x+9,y-34,5,18);
   } else {
-    ctx.ellipse(x, y - 36, 13, 8, 0, Math.PI, Math.PI * 2);
-    ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x,y-36,13,8,0,Math.PI,Math.PI*2); ctx.fill();
   }
-
-  // eyes / smile
-  ctx.fillStyle = '#222';
-  ctx.beginPath();
-  ctx.arc(x - 4, y - 31, 1.4, 0, Math.PI * 2);
-  ctx.arc(x + 4, y - 31, 1.4, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#8a4d3a';
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.arc(x, y - 27, 4, 0.15 * Math.PI, 0.85 * Math.PI);
-  ctx.stroke();
-
-  // nameplate
-  ctx.fillStyle = active ? 'rgba(255,240,160,.95)' : 'rgba(8,24,40,.75)';
-  roundRect(x - 34, y + 30, 68, 28, 8);
-  ctx.fill();
-  ctx.fillStyle = active ? '#1a2a10' : '#dcefff';
-  ctx.font = 'bold 10px Segoe UI';
-  ctx.textAlign = 'center';
-  ctx.fillText(p.name.split(' ')[0], x, y + 42);
-  ctx.font = '9px Segoe UI';
-  ctx.fillStyle = active ? '#35501a' : '#9ebdd8';
-  ctx.fillText(p.country, x, y + 53);
-  ctx.textAlign = 'left';
+  ctx.fillStyle='#222';
+  ctx.beginPath(); ctx.arc(x-4,y-31,1.4,0,Math.PI*2); ctx.arc(x+4,y-31,1.4,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='#8a4d3a'; ctx.lineWidth=1.4;
+  ctx.beginPath(); ctx.arc(x,y-27,4,.15*Math.PI,.85*Math.PI); ctx.stroke();
+  // name
+  ctx.fillStyle=talking?'rgba(255,240,160,.95)':'rgba(8,24,40,.78)';
+  roundRect(x-40,y+32,80,34,8); ctx.fill();
+  ctx.textAlign='center';
+  ctx.fillStyle=talking?'#1a2a10':'#dcefff'; ctx.font=`bold 10px ${FONT}`;
+  ctx.fillText(p.name.split(' ')[0], x, y+45);
+  ctx.fillStyle=talking?'#3c5420':'#9ebdd8'; ctx.font=`9px ${FONT}`;
+  ctx.fillText(p.country, x, y+57);
+  // value hint
+  ctx.fillStyle='#7fd0ff'; ctx.font=`8px ${FONT}`;
+  ctx.fillText(p.values[0], x, y+68);
+  ctx.textAlign='left';
 }
 
-function drawBubbles() {
-  state.bubbles = state.bubbles.filter(b => b.life > 0);
-  for (const b of state.bubbles) {
-    const alpha = Math.min(1, b.life / 40);
-    ctx.globalAlpha = alpha;
-    const tw = Math.min(320, 20 + b.text.length * 6.2);
-    const th = 44;
-    const bx = b.x - tw / 2;
-    const by = b.y - 90;
-    ctx.fillStyle = '#f7fbff';
-    roundRect(bx, by, tw, th, 10);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(b.x - 8, by + th);
-    ctx.lineTo(b.x, by + th + 10);
-    ctx.lineTo(b.x + 8, by + th);
-    ctx.fill();
-    ctx.fillStyle = '#123047';
-    ctx.font = '11px Segoe UI';
-    ctx.fillText(b.langTag, bx + 8, by + 15);
-    ctx.fillStyle = '#0d2438';
-    ctx.font = '12px Segoe UI';
-    ctx.fillText(b.text.slice(0, 44), bx + 8, by + 32);
-    ctx.globalAlpha = 1;
-    b.life -= 1;
-    b.y -= 0.35;
+function drawBubbles(){
+  state.bubbles=state.bubbles.filter(b=>b.life>0);
+  for(const b of state.bubbles){
+    const a=Math.min(1,b.life/35);
+    ctx.globalAlpha=a;
+    const tw=Math.min(360, 24+b.text.length*7);
+    const th=b.value?58:46;
+    const bx=b.x-tw/2, by=b.y-100;
+    ctx.fillStyle=b.clash?'#fff4e8':'#f4fbff';
+    roundRect(bx,by,tw,th,10); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(b.x-8,by+th); ctx.lineTo(b.x,by+th+10); ctx.lineTo(b.x+8,by+th); ctx.fill();
+    ctx.fillStyle='#25557a'; ctx.font=`bold 10px ${FONT}`;
+    ctx.fillText(`[${b.lang}]`, bx+8, by+14);
+    if(b.value){
+      ctx.fillStyle=b.clash?'#8a4a12':'#1e6a4a';
+      ctx.fillText(b.value, bx+70, by+14);
+    }
+    ctx.fillStyle='#0d2438'; ctx.font=`12px ${FONT}`;
+    ctx.fillText(b.text.slice(0,42), bx+8, by+34);
+    if(b.text.length>42) ctx.fillText(b.text.slice(42,84), bx+8, by+50);
+    ctx.globalAlpha=1;
+    b.life-=1; b.y-=0.4;
   }
 }
 
-function movePeople(speed) {
-  let allSeated = true;
-  for (const p of state.people) {
-    const dx = p.tx - p.x;
-    const dy = p.ty - p.y;
-    const dist = Math.hypot(dx, dy);
-    if (dist > 2.2) {
-      allSeated = false;
-      p.moving = true;
-      p.x += (dx / dist) * 3.4 * speed;
-      p.y += (dy / dist) * 3.4 * speed;
-      p.walkPhase += 0.35 * speed;
-      p.facing = dx >= 0 ? 1 : -1;
-    } else {
-      p.x = p.tx; p.y = p.ty;
-      p.moving = false;
-      p.walkPhase += 0.05;
+function moveToward(p, speed){
+  const dx=p.tx-p.x, dy=p.ty-p.y;
+  const dist=Math.hypot(dx,dy);
+  if(dist<3){ p.x=p.tx; p.y=p.ty; p.moving=false; p.walkPhase+=0.05; return true; }
+  p.moving=true; p.facing=dx>=0?1:-1;
+  p.x+=(dx/dist)*2.8*speed; p.y+=(dy/dist)*2.8*speed;
+  p.walkPhase+=0.32*speed;
+  return false;
+}
+
+function wanderIdle(speed){
+  for(const p of state.people){
+    if(state.busy.has(p.id)) continue;
+    if(p.cooldown>0){ p.cooldown--; continue; }
+    if(!p.moving && Math.random()<0.01*speed){
+      const z=pick(Object.keys(ZONES));
+      const pt=zonePoint(z);
+      p.tx=pt.x; p.ty=pt.y;
+    }
+    moveToward(p,speed);
+  }
+}
+
+function addFeed(html){
+  const div=document.createElement('div');
+  div.className='msg'; div.innerHTML=html; feed.prepend(div);
+}
+
+function updateMetrics(){
+  document.getElementById('mPairs').textContent=String(state.pairs);
+  document.getElementById('mClash').textContent=String(state.clash);
+  document.getElementById('mBridge').textContent=String(state.bridge);
+  document.getElementById('mLang').textContent=String(state.langs.size);
+}
+
+function startNextChat(){
+  if(state.activeChat) return;
+  if(!state.queue.length) state.queue=shuffle([...DIALOGUES.keys()]);
+  const idx=state.queue.pop();
+  const d=DIALOGUES[idx];
+  const A=findPerson(d.a), B=findPerson(d.b);
+  if(!A||!B) return;
+  if(state.busy.has(A.id)||state.busy.has(B.id)){ state.queue.unshift(idx); return; }
+
+  // Meet in a shared zone between them / coffee / aisle
+  const meetZone = pick(['coffee','lounge','poster','aisle','table']);
+  const meet=zonePoint(meetZone);
+  // offset so they face each other
+  A.tx=meet.x-28; A.ty=meet.y; B.tx=meet.x+28; B.ty=meet.y;
+  A.mood='walk'; B.mood='walk';
+  state.busy.add(A.id); state.busy.add(B.id);
+  state.activeChat={d, A, B, phase:'approach', line:-1, wait:0};
+  addFeed(`<span class="tag">WALK</span><span class="tag culture">${A.country} ↔ ${B.country}</span><b>${A.name}</b> and <b>${B.name}</b> walk to <i>${ZONES[meetZone].label}</i> to discuss <b>${d.topic}</b>`);
+}
+
+function advanceChat(speed){
+  const chat=state.activeChat; if(!chat) return;
+  const {A,B,d}=chat;
+  const aArrived=moveToward(A,speed);
+  const bArrived=moveToward(B,speed);
+
+  if(chat.phase==='approach'){
+    if(aArrived && bArrived){
+      chat.phase='talk'; chat.line=-1; chat.wait=0;
+      A.mood='talk'; B.mood='talk';
+      A.facing=B.x>=A.x?1:-1; B.facing=A.x>=B.x?1:-1;
+      state.pairs++;
+      if(d.clash) state.clash++; else state.bridge++;
+      updateMetrics();
+    }
+    return;
+  }
+
+  if(chat.phase==='talk'){
+    chat.wait++;
+    const gap=Math.max(35, 55/speed);
+    if(chat.wait>=gap){
+      chat.wait=0; chat.line++;
+      if(chat.line>=d.lines.length){
+        // done — wander apart
+        A.mood='idle'; B.mood='idle';
+        A.cooldown=80; B.cooldown=80;
+        state.busy.delete(A.id); state.busy.delete(B.id);
+        const za=zonePoint(pick(Object.keys(ZONES)));
+        const zb=zonePoint(pick(Object.keys(ZONES)));
+        A.tx=za.x; A.ty=za.y; B.tx=zb.x; B.ty=zb.y;
+        state.activeChat=null;
+        addFeed(`<span class="tag">${d.clash?'CLASH':'BRIDGE'}</span> Dialogue finished: <b>${d.topic}</b>`);
+        return;
+      }
+      const line=d.lines[chat.line];
+      const speaker=line.who==='a'?A:B;
+      const listener=line.who==='a'?B:A;
+      speaker.mood='talk'; listener.mood='listen';
+      // slight step toward partner while speaking
+      speaker.tx=listener.x + (speaker.x<listener.x?-26:26);
+      speaker.ty=listener.y;
+      state.langs.add(line.lang);
+      state.bubbles.push({
+        x:speaker.x, y:speaker.y, life:110,
+        lang:line.lang, value:line.value, clash:!!d.clash,
+        text:line.text,
+      });
+      addFeed(
+        `<span class="tag">${line.lang}</span>`+
+        `<span class="tag value">${line.value}</span>`+
+        `<span class="tag culture">${speaker.country}</span>`+
+        `<b style="color:${speaker.color}">${speaker.name}</b>: ${line.text}`
+      );
+      updateMetrics();
     }
   }
-  return allSeated;
 }
 
-function pickLang(agent, policy, prev) {
-  if (policy === 'english_only') return 'English';
-  if (!prev) return agent.langs[0];
-  const overlap = agent.langs.filter(l => prev.langs.includes(l));
-  if (overlap.includes(agent.langs[0])) return agent.langs[0];
-  if (overlap.includes('English')) return 'English';
-  return overlap[0] || 'English';
-}
-
-function addFeed(html) {
-  const div = document.createElement('div');
-  div.className = 'msg';
-  div.innerHTML = html;
-  feed.prepend(div);
-}
-
-function updateMetrics(speakerName) {
-  document.getElementById('mRound').textContent = String(state.round);
-  document.getElementById('mLang').textContent = String(state.langs.size);
-  document.getElementById('mSpeak').textContent = speakerName || '—';
-  const total = state.votes.yes + state.votes.conditional + state.votes.no || 1;
-  const cons = (state.votes.yes + 0.5 * state.votes.conditional) / total;
-  document.getElementById('mCons').textContent = cons.toFixed(2);
-}
-
-function speakNext() {
-  const policy = document.getElementById('policy').value;
-  let order = state.people.slice();
-  if (policy === 'facilitated') {
-    order.sort((a, b) => (a.id === 'JP_F' ? 0 : 1) - (b.id === 'JP_F' ? 0 : 1));
-  }
-  const shift = (state.round - 1) % order.length;
-  order = order.slice(shift).concat(order.slice(0, shift));
-
-  state.speaker = (state.speaker + 1) % order.length;
-  const agent = order[state.speaker];
-  const prev = state.speaker === 0 ? null : order[state.speaker - 1];
-  const lang = pickLang(agent, policy, prev);
-  const text = (GREET[lang] || GREET.English) + THEMES[state.round - 1];
+function maybeFormalDebateLine(speed){
+  // occasional table remark in mixed/debate modes
+  if(Math.random()>0.004*speed) return;
+  const p=pick(state.people.filter(x=>!state.busy.has(x.id)));
+  if(!p) return;
+  const snippets={
+    China:['和谐与长期规划是治理基础。','先立规则，再扩大开放。'],
+    Korea:['속도도 중요하지만 공정한 규칙이 필요해요.','청년 관점을 평가에 넣자.'],
+    Japan:['安全と品質を先に。','合意形成の作法を大切に。'],
+    UK:['Evidence before slogans.','Transparency protects the public.'],
+    USA:['Keep room for innovation.','Accountability must travel with open models.'],
+  };
+  const text=pick(snippets[p.country]||['Let us keep talking.']);
+  const lang=p.langs[0];
   state.langs.add(lang);
-
-  // short walk flourish: step out then return
-  agent.tx = SEATS[agent.seat].x + (agent.seat < 5 ? 0 : 0);
-  agent.ty = SEATS[agent.seat].y - 18;
-  setTimeout(() => {
-    agent.tx = SEATS[agent.seat].x;
-    agent.ty = SEATS[agent.seat].y;
-  }, 450);
-
-  const h = (agent.id + state.round + lang).split('').reduce((s, c) => s + c.charCodeAt(0), 0);
-  const vote = h % 10 < 4 ? 'yes' : (h % 10 < 8 ? 'conditional' : 'no');
-  state.votes[vote] += 1;
-
-  state.bubbles.push({
-    x: agent.x, y: agent.y, life: 100,
-    langTag: '[' + lang + ']',
-    text,
-  });
-  addFeed(`<span class="tag">R${state.round}</span><span class="tag">${lang}</span><span class="tag">${vote}</span><b style="color:${agent.color}">${agent.name}</b> (${agent.country}): ${text}`);
-  updateMetrics(agent.name.split(' ')[0]);
-
-  if (state.speaker === order.length - 1) {
-    if (state.round < AGENDA.length) state.round += 1;
-    else state.round = 1;
-  }
+  state.bubbles.push({x:p.x,y:p.y,life:80,lang,value:p.values[0],clash:false,text});
+  addFeed(`<span class="tag">ASIDE</span><span class="tag value">${p.values[0]}</span><b style="color:${p.color}">${p.name}</b>: ${text}`);
+  updateMetrics();
 }
 
-function frame() {
-  const speed = parseFloat(document.getElementById('speed').value || '1.2');
+function frame(){
+  const speed=parseFloat(document.getElementById('speed').value||'1.25');
+  const mode=document.getElementById('mode').value;
   paintHall();
-  const seated = movePeople(speed);
 
-  // draw people sorted by y for depth
-  const sorted = [...state.people].sort((a, b) => a.y - b.y);
-  const activeId = (() => {
-    if (state.speaker < 0) return null;
-    const policy = document.getElementById('policy').value;
-    let order = state.people.slice();
-    if (policy === 'facilitated') order.sort((a, b) => (a.id === 'JP_F' ? 0 : 1) - (b.id === 'JP_F' ? 0 : 1));
-    const shift = (state.round - 1) % order.length;
-    order = order.slice(shift).concat(order.slice(0, shift));
-    return order[Math.max(0, state.speaker)]?.id;
-  })();
+  if(state.playing){
+    state.t++;
+    if(mode!=='debate') wanderIdle(speed);
+    else {
+      // in debate, slowly drift near table then chat
+      for(const p of state.people){
+        if(state.busy.has(p.id)) continue;
+        if(!p.moving && Math.random()<0.008){
+          const pt=zonePoint('table'); p.tx=pt.x; p.ty=pt.y;
+        }
+        moveToward(p,speed*0.8);
+      }
+    }
 
-  for (const p of sorted) drawPerson(p, p.id === activeId);
+    if(!state.activeChat && state.t>state.nextWanderAt){
+      if(mode!=='debate' || Math.random()<0.7) startNextChat();
+      state.nextWanderAt=state.t+Math.floor(90/speed);
+    }
+    advanceChat(speed);
+    if(mode!=='mingling') maybeFormalDebateLine(speed);
+  } else {
+    // idle breathe
+    for(const p of state.people) p.walkPhase+=0.04;
+  }
+
+  const sorted=[...state.people].sort((a,b)=>a.y-b.y);
+  for(const p of sorted) drawPerson(p);
   drawBubbles();
 
-  if (state.playing) {
-    state.t += 1;
-    if (state.phase === 'enter' && seated) {
-      state.phase = 'debate';
-      state.lastSpeakAt = state.t;
-    }
-    if (state.phase === 'debate' && state.t - state.lastSpeakAt > state.speakGap / speed) {
-      speakNext();
-      state.lastSpeakAt = state.t;
-    }
+  // connection line when approaching/talking
+  if(state.activeChat){
+    const {A,B,d}=state.activeChat;
+    ctx.strokeStyle=d.clash?'rgba(255,170,90,.45)':'rgba(120,230,180,.45)';
+    ctx.setLineDash([6,6]); ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(A.x,A.y-10); ctx.lineTo(B.x,B.y-10); ctx.stroke();
+    ctx.setLineDash([]);
   }
+
   requestAnimationFrame(frame);
 }
 
-function buildLegend() {
-  const el = document.getElementById('legend');
-  el.innerHTML = AGENTS.map(a =>
-    `<span class="chip"><span class="dot" style="background:${a.color}"></span>${a.name.split(' ')[0]} · ${a.country}</span>`
+function buildLegend(){
+  document.getElementById('legend').innerHTML = AGENTS.map(a=>
+    `<span class="chip"><span class="dot" style="background:${a.color}"></span>${a.name.split(' ')[0]} · ${a.values[0]}</span>`
   ).join('');
 }
 
-document.getElementById('play').onclick = () => {
-  state.playing = !state.playing;
-  document.getElementById('play').textContent = state.playing ? '⏸ Pause' : '▶ Play';
+document.getElementById('play').onclick=()=>{
+  state.playing=!state.playing;
+  document.getElementById('play').textContent=state.playing?'⏸ Pause':'▶ Play';
 };
-document.getElementById('reset').onclick = () => {
-  state.playing = false;
-  document.getElementById('play').textContent = '▶ Play';
-  state.t = 0; state.round = 1; state.speaker = -1; state.phase = 'enter';
-  state.langs = new Set();
-  state.votes = {yes:0, conditional:0, no:0};
-  state.bubbles = [];
-  feed.innerHTML = '';
-  initPeople();
-  updateMetrics();
+document.getElementById('reset').onclick=()=>{
+  state.playing=false;
+  document.getElementById('play').textContent='▶ Play';
+  feed.innerHTML='';
+  initPeople(); updateMetrics();
 };
-document.getElementById('policy').onchange = () => document.getElementById('reset').onclick();
+document.getElementById('mode').onchange=()=>document.getElementById('reset').onclick();
 
-function seatEveryoneNow() {
-  state.people.forEach((p, i) => {
-    p.x = SEATS[i].x;
-    p.y = SEATS[i].y;
-    p.tx = SEATS[i].x;
-    p.ty = SEATS[i].y;
-    p.moving = false;
-  });
-  state.phase = 'debate';
-}
+initPeople(); buildLegend(); updateMetrics(); frame();
 
-function demoBurst(n = 6) {
-  for (let i = 0; i < n; i++) speakNext();
-}
-
-initPeople();
-buildLegend();
-updateMetrics();
-frame();
-
-const params = new URLSearchParams(location.search);
-const shotMode = params.get('shot') === '1' || params.get('demo') === '1';
-// auto-start for demos / screenshots
-setTimeout(() => {
-  state.playing = true;
-  document.getElementById('play').textContent = '⏸ Pause';
-  if (shotMode) {
-    seatEveryoneNow();
-    demoBurst(7);
+const params=new URLSearchParams(location.search);
+const shot=params.get('shot')==='1';
+setTimeout(()=>{
+  state.playing=true;
+  document.getElementById('play').textContent='⏸ Pause';
+  if(shot){
+    // kick off two dialogues quickly for screenshots
+    startNextChat();
+    // force arrive
+    if(state.activeChat){
+      const {A,B}=state.activeChat;
+      A.x=A.tx; A.y=A.ty; B.x=B.tx; B.y=B.ty;
+      state.activeChat.phase='talk'; state.activeChat.line=-1; state.activeChat.wait=60;
+      A.mood='talk'; B.mood='talk';
+    }
   }
-}, shotMode ? 50 : 400);
+}, shot?80:500);
 </script>
 </body>
 </html>

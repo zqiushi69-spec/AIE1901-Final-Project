@@ -154,18 +154,18 @@ def main():
         s,
         [
             "Goal: simulate cross-cultural deliberation with visible agents.",
-            "Each country pair: 1 man + 1 woman.",
-            "Agents walk into the hall, take seats, speak with bubbles.",
+            "Agents freely walk across coffee / lounge / poster / table zones.",
+            "They approach partners and exchange pairwise cultural dialogues.",
+            "Value clashes: privacy↔collective good, speed↔safety, liberty↔harmony.",
+            "Value bridges: shared evals, education pledges, tiered disclosure.",
             "Languages: Chinese / Korean / Japanese / English (+ more).",
-            "Question: does language policy change consensus?",
-            "Variants: English-only · Multilingual · Facilitated",
-            "Memory ablation: window 0 / 3 / 10",
+            "Also compare English-only · Multilingual · Facilitated policies.",
         ],
         left=0.55,
         top=1.2,
         width=4.4,
         height=5.0,
-        size=14,
+        size=13,
     )
     picture(s, ANIM / "summit-cast-sheet.jpg", 5.2, 1.15, 4.4)
     add_footer(s, "2/9", prs)
@@ -173,8 +173,11 @@ def main():
     # 3 Animation showcase
     s = prs.slides.add_slide(blank)
     add_bg(s, prs)
-    title_text(s, "1b. Animation · Characters in Action")
-    picture(s, ANIM / "anim-live-shot.png", 0.35, 1.0, 9.3)
+    title_text(s, "1b. Animation · Walk, Meet & Cultural Dialogue")
+    live = ANIM / "anim-cultural-walk.png"
+    if not live.exists():
+        live = ANIM / "anim-live-shot.png"
+    picture(s, live, 0.35, 1.0, 9.3)
     add_footer(s, "3/9", prs)
 
     # 4 System design
@@ -268,8 +271,8 @@ def main():
     bullets(
         s,
         [
-            "Insight: animated agents make social dynamics readable—who speaks, in which language.",
-            "Insight: English-only equalizes access but flattens cultural signaling.",
+            "Insight: walking pairwise chats reveal value conflicts before formal votes.",
+            "Insight: China/Japan emphasize harmony & safety; US/UK stress liberty & law; Korea balances speed & fairness.",
             "Insight: multilingual turns + facilitation improve consensus without erasing voice.",
             "Challenge: real multilingual LLM cost/latency; local JSON backend keeps grading reproducible.",
             "Challenge: evaluating cross-language understanding needs bilingual raters.",
