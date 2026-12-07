@@ -43,3 +43,12 @@ python3 run_option_a.py --backend openai --max-steps 20 --seed 7
 ## Note
 
 The API token embedded in the original Lab5 notebook returned HTTP 401 in our test environment. Delivered experiments use a local decision backend with the same prompt/JSON interface for reproducibility.
+
+## Generative Agents video
+
+The submission `video.mp4` is a ≤3-minute narrated summary of
+**Generative Agents: Interactive Simulacra of Human Behavior** (Park et al., 2023):
+memory stream, retrieval (recency/importance/relevance), reflection, planning,
+Smallville sandbox, and emergent social behavior — connected to AIE1901.
+Regenerate with: `python3 build_generative_agents_video.py`
+
