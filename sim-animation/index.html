@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AIE1901 · Schelling Agent Simulation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg0: #0f1419;
+      --bg1: #172029;
+      --panel: #1c2733;
+      --line: #2c3b4c;
+      --text: #e8eef5;
+      --muted: #9bb0c3;
+      --accent: #3ecf8e;
+      --warn: #f0b429;
+      --stay: #6b8499;
+      --move: #3ecf8e;
+      --cell: #243142;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "DM Sans", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1100px 600px at 10% -10%, #1d3a4f 0%, transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, #243528 0%, transparent 50%),
+        var(--bg0);
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+    header h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 0 0 8px;
+      letter-spacing: 0.01em;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 62ch;
+      line-height: 1.55;
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      margin-top: 28px;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: color-mix(in srgb, var(--panel) 92%, transparent);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      backdrop-filter: blur(8px);
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    select, button {
+      font: inherit;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg1);
+      color: var(--text);
+      padding: 8px 12px;
+    }
+    button {
+      cursor: pointer;
+      background: #234836;
+      border-color: #2f6b4d;
+    }
+    button.secondary { background: var(--bg1); border-color: var(--line); }
+    button:hover { filter: brightness(1.08); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      aspect-ratio: 1;
+    }
+    .cell {
+      position: relative;
+      border-radius: 12px;
+      background: var(--cell);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      min-height: 78px;
+      transition: border-color 0.2s ease, transform 0.25s ease;
+    }
+    .cell.active-from { border-color: var(--warn); box-shadow: 0 0 0 1px color-mix(in srgb, var(--warn) 50%, transparent); }
+    .cell.active-to { border-color: var(--move); box-shadow: 0 0 0 1px color-mix(in srgb, var(--move) 50%, transparent); }
+    .cell .meta {
+      position: absolute;
+      left: 8px; top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      z-index: 2;
+    }
+    .cell .count {
+      position: absolute;
+      right: 8px; top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 2;
+    }
+    .dots {
+      position: absolute;
+      inset: 26px 8px 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-content: flex-start;
+    }
+    .dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: #7fd0ff;
+      opacity: 0.9;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .dot.moving {
+      background: var(--accent);
+      animation: pulse 0.7s ease;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.55); }
+      100% { transform: scale(1); }
+    }
+    .legend {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      margin-top: 12px; font-size: 12px; color: var(--muted);
+    }
+    .legend span::before {
+      content: "";
+      display: inline-block;
+      width: 8px; height: 8px; border-radius: 50%;
+      margin-right: 6px; vertical-align: middle;
+    }
+    .legend .l-agent::before { background: #7fd0ff; }
+    .legend .l-move::before { background: var(--accent); }
+    .legend .l-from::before { background: var(--warn); border-radius: 2px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      background: var(--bg1);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .stat .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .stat .v { font-size: 22px; margin-top: 4px; font-weight: 700; }
+    .log {
+      height: 280px;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg1);
+      padding: 8px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .log-item {
+      padding: 8px 8px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      border: 1px solid transparent;
+    }
+    .log-item.current {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .tag.move { background: color-mix(in srgb, var(--move) 25%, transparent); color: var(--move); }
+    .tag.stay { background: color-mix(in srgb, var(--stay) 25%, transparent); color: #c2d2e0; }
+    .progress {
+      margin-top: 12px;
+      height: 8px;
+      background: var(--bg1);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .progress > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2f6b4d, var(--accent));
+      transition: width 0.2s linear;
+    }
+    footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    a { color: #8ed0ff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">AIE1901 Option A · Lab5 Schelling</div>
+      <h1>Agent 模拟动画</h1>
+      <p>
+        城市被分成 4×4 个街区。每一步随机选中一个智能体，考虑是否搬到另一个街区。
+        决策来自真实实验日志（本地 LLM 决策后端）。绿色高亮表示本次搬家。
+      </p>
+    </header>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>City Grid</h2>
+        <div class="controls">
+          <label>
+            变体
+            <select id="variant"></select>
+          </label>
+          <button id="play">播放</button>
+          <button id="pause" class="secondary">暂停</button>
+          <button id="reset" class="secondary">重置</button>
+          <label>
+            速度
+            <select id="speed">
+              <option value="700">慢</option>
+              <option value="380" selected>中</option>
+              <option value="160">快</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid" id="grid" aria-label="neighborhood grid"></div>
+        <div class="progress"><i id="bar"></i></div>
+        <div class="legend">
+          <span class="l-agent">居民</span>
+          <span class="l-move">正在搬家</span>
+          <span class="l-from">出发街区</span>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2>Live Decision</h2>
+        <div class="stats">
+          <div class="stat"><div class="k">Step</div><div class="v" id="stepVal">0</div></div>
+          <div class="stat"><div class="k">Decision</div><div class="v" id="decVal">—</div></div>
+          <div class="stat"><div class="k">Move ratio</div><div class="v" id="moveVal">—</div></div>
+          <div class="stat"><div class="k">Utility gain</div><div class="v" id="utilVal">—</div></div>
+        </div>
+        <div id="reason" style="min-height:42px;color:var(--muted);margin-bottom:12px;font-size:14px;"></div>
+        <h2>Decision Log</h2>
+        <div class="log" id="log"></div>
+      </aside>
+    </div>
+
+    <footer>
+      数据来自仓库 <a href="https://github.com/zqiushi69-spec/AIE1901-Final-Project" target="_blank" rel="noreferrer">AIE1901-Final-Project</a>
+      · Option A 扩展对比实验（seed=7, 60 steps）
+    </footer>
+  </div>
+
+  <script>
+    const Q = 16, H = 10, ROWS = 4, COLS = 4;
+    let DATA = null;
+    let occupied = [];
+    let idx = -1;
+    let timer = null;
+    let playing = false;
+
+    const gridEl = document.getElementById("grid");
+    const logEl = document.getElementById("log");
+    const variantEl = document.getElementById("variant");
+    const speedEl = document.getElementById("speed");
+
+    function currentVariant() {
+      return DATA.variants[Number(variantEl.value)];
+    }
+
+    function triangleUtility(rho) {
+      return rho <= 0.5 ? 2 * rho : 2 * (1 - rho);
+    }
+
+    function globalUtility(occ) {
+      let s = 0;
+      for (const n of occ) {
+        const rho = n / H;
+        s += rho * triangleUtility(rho);
+      }
+      return s;
+    }
+
+    function renderGrid(highlight = null) {
+      gridEl.innerHTML = "";
+      for (let i = 0; i < Q; i++) {
+        const cell = document.createElement("div");
+        cell.className = "cell";
+        if (highlight?.from === i) cell.classList.add("active-from");
+        if (highlight?.to === i) cell.classList.add("active-to");
+        const n = occupied[i];
+        cell.innerHTML = `<div class="meta">B${i}</div><div class="count">${n}/${H}</div>`;
+        const dots = document.createElement("div");
+        dots.className = "dots";
+        for (let k = 0; k < n; k++) {
+          const d = document.createElement("div");
+          d.className = "dot" + (highlight?.moving === i && k === n - 1 ? " moving" : "");
+          dots.appendChild(d);
+        }
+        cell.appendChild(dots);
+        gridEl.appendChild(cell);
+      }
+    }
+
+    function renderLog(v) {
+      logEl.innerHTML = "";
+      v.decision_log.forEach((r, i) => {
+        const item = document.createElement("div");
+        item.className = "log-item" + (i === idx ? " current" : "");
+        item.id = "log-" + i;
+        item.innerHTML = `<span class="tag ${r.decision}">${r.decision.toUpperCase()}</span>` +
+          `<strong>step ${r.step}</strong> · B${r.from_block} → B${r.to_block}<br>` +
+          `<span style="color:var(--muted)">${r.reasoning}</span>`;
+        logEl.appendChild(item);
+      });
+      const cur = document.getElementById("log-" + idx);
+      if (cur) cur.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+
+    function updateHud(v, rec) {
+      document.getElementById("stepVal").textContent = idx < 0 ? "0" : String(idx + 1);
+      document.getElementById("decVal").textContent = rec ? rec.decision : "—";
+      document.getElementById("moveVal").textContent = (v.metrics.move_ratio * 100).toFixed(1) + "%";
+      document.getElementById("utilVal").textContent = (v.metrics.utility_gain >= 0 ? "+" : "") + v.metrics.utility_gain.toFixed(2);
+      document.getElementById("reason").textContent = rec
+        ? `B${rec.from_block} → B${rec.to_block} · Δu=${(rec.to_utility - rec.from_utility).toFixed(2)} · ${rec.reasoning}`
+        : "点击播放，逐步观看智能体决策。";
+      const pct = ((idx + 1) / v.decision_log.length) * 100;
+      document.getElementById("bar").style.width = Math.max(0, pct) + "%";
+    }
+
+    function reset() {
+      stop();
+      const v = currentVariant();
+      occupied = v.initial_occupied.slice();
+      idx = -1;
+      renderGrid();
+      renderLog(v);
+      updateHud(v, null);
+    }
+
+    function stepOnce() {
+      const v = currentVariant();
+      if (idx >= v.decision_log.length - 1) {
+        stop();
+        return;
+      }
+      idx += 1;
+      const rec = v.decision_log[idx];
+      const highlight = { from: rec.from_block, to: rec.to_block, moving: null };
+      if (rec.decision === "move") {
+        occupied[rec.from_block] -= 1;
+        occupied[rec.to_block] += 1;
+        highlight.moving = rec.to_block;
+      }
+      renderGrid(highlight);
+      renderLog(v);
+      updateHud(v, rec);
+    }
+
+    function play() {
+      if (playing) return;
+      const v = currentVariant();
+      if (idx >= v.decision_log.length - 1) reset();
+      playing = true;
+      timer = setInterval(stepOnce, Number(speedEl.value));
+    }
+
+    function stop() {
+      playing = false;
+      if (timer) clearInterval(timer);
+      timer = null;
+    }
+
+    async function boot() {
+      const res = await fetch("./data.json");
+      DATA = await res.json();
+      variantEl.innerHTML = DATA.variants.map((v, i) =>
+        `<option value="${i}">${v.prompt_style} (mem=${v.memory_window})</option>`
+      ).join("");
+      // default collective if present
+      const prefer = DATA.variants.findIndex(v => v.prompt_style === "collective");
+      if (prefer >= 0) variantEl.value = String(prefer);
+      document.getElementById("play").onclick = play;
+      document.getElementById("pause").onclick = stop;
+      document.getElementById("reset").onclick = reset;
+      variantEl.onchange = reset;
+      speedEl.onchange = () => { if (playing) { stop(); play(); } };
+      reset();
+    }
+
+    boot();
+  </script>
+</body>
+</html>
